@@ -133,6 +133,7 @@ public class GrupaService {
         return findByIdOrThrow(id);
     }
 
+    @PreAuthorize("hasAnyRole('STUDENT', 'NASTAVNIK')")
     public Page<Grupa> findByTermin(
             Long terminId,
             Pageable pageable

@@ -85,6 +85,15 @@ public class SecurityConfig {
 
                         .requestMatchers(
                                 GET,
+                                "/api/predmeti/**",
+                                "/api/studijski-programi/**",
+                                "/api/termini/**",
+                                "/api/ispitni-rokovi/**",
+                                "/api/grupe/termin/**"
+                        ).hasAnyRole("STUDENT", "NASTAVNIK")
+
+                        .requestMatchers(
+                                GET,
                                 "/api/studenti/all",
                                 "/api/studenti/svi"
                         ).hasAnyRole("STUDENT", "NASTAVNIK")

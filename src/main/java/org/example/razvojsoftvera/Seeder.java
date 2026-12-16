@@ -221,16 +221,18 @@ public class Seeder implements CommandLineRunner {
             rad.setGrupa(grupa);
             rad = radRepository.save(rad);
 
-            Predaja predaja = new Predaja();
-            predaja.setRedniBroj(1);
-            predaja.setTipPredaje(
-                    predat ? TipPredaje.KONACNA : TipPredaje.AUTOMATSKA
-            );
-            predaja.setPutanjaResenja(
-                    "resenja/student-" + i + "/predaja-1.zip"
-            );
-            predaja.setRad(rad);
-            predajaRepository.save(predaja);
+            if (predat){
+                Predaja predaja = new Predaja();
+                predaja.setRedniBroj(1);
+                predaja.setTipPredaje(
+                        predat ? TipPredaje.KONACNA : TipPredaje.AUTOMATSKA
+                );
+                predaja.setPutanjaResenja(
+                        "resenja/student-" + i + "/predaja-1.zip"
+                );
+                predaja.setRad(rad);
+                predajaRepository.save(predaja);
+            }
 
             if (i >= 8) {
                 radRepository.flush();
