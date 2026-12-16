@@ -61,7 +61,7 @@ public class KorisnikService {
 
         Korisnik korisnik = new Korisnik();
         korisnik.setEmail(email);
-        korisnik.setLozinka(passwordEncoder.encode(request.lozinka()));
+        korisnik.setLozinka(passwordEncoder.encode  (request.lozinka()));
         korisnik.setUloga(request.uloga());
 
         try {
