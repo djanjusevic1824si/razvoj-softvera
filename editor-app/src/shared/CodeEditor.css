@@ -1,0 +1,12 @@
+.linija-komentar { background: rgba(255, 193, 7, 0.15); }
+.linija-todo { background: rgba(33, 150, 243, 0.15); }
+
+.glif-komentar,
+.glif-todo {
+    border-radius: 50%;
+    width: 10px !important;
+    height: 10px !important;
+    margin: 5px 0 0 5px;
+}
+.glif-komentar { background: #ffc107; }
+.glif-todo { background: #2196f3; }

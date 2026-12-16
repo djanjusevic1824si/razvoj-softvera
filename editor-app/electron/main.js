@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, dialog } from 'electron'
 import path from 'node:path'
-import { readdir, readFile, writeFile } from 'node:fs/promises'
+import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises'
+import AdmZip from "adm-zip";
 
 const dozvoljeniFolderi = new Set()
 const preskoci = new Set(['node_modules', 'target'])
@@ -47,6 +48,27 @@ function registrujIpc() {
     ipcMain.handle('fs:pisiFajl', (_e, putanja, sadrzaj) =>
         writeFile(proveriPutanju(putanja), sadrzaj, 'utf-8')
     )
+
+    ipcMain.handle('zip:napraviRadniFolder', async (_e, ime) => {
+        const cistoIme = ime.replace(/[^a-zA-Z0-9_-]/g, '_')
+        const folder = path.join(app.getPath('documents'), 'RAF_LMS', cistoIme)
+        await mkdir(folder,  { recursive: true })
+        dozvoljeniFolderi.add(folder)
+        return folder
+    })
+
+    ipcMain.handle('zip:raspakuj', (_e, bajtovi, folder) => {
+        const zip = new AdmZip(Buffer.from(bajtovi))
+        zip.extractAllTo(proveriPutanju(folder), true)
+    })
+
+    ipcMain.handle('zip:spakuj', (_e, folder) => {
+        const zip = new AdmZip();
+        zip.addLocalFolder(proveriPutanju(folder),'',(ime) =>
+            !ime.split(/[\\/]/).some((deo) => preskoci.has(deo))
+        )
+        return zip.toBuffer()
+    })
 }
 
 function napraviProzor() {
