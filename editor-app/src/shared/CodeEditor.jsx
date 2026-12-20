@@ -17,12 +17,13 @@ function jezikZaFajl(ime) {
 }
 
 
-function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju}) {
+function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa }) {
     const [stablo, setStablo] = useState([])
     const [izabran, setIzabran] = useState(null)
     const [sadrzaj, setSadrzaj] = useState('')
     const [izmenjen, setIzmenjen] = useState(false)
     const [editor, setEditor] = useState(null)
+    const [cekaSkok, setCekaSkok] = useState(null)
 
     useEffect(() => {
         async function ucitajStablo(){
@@ -60,6 +61,22 @@ function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju}) {
         })
         return () => slusalac.dispose()
     }, [editor, izabran, onKlikNaLiniju]);
+
+    useEffect(() => {
+        if (!skokNa) return
+        if (izabran?.putanja !== skokNa.putanja) {
+            otvoriFajl({ ime: skokNa.putanja.split(/[\\/]/).pop(), putanja: skokNa.putanja, tip: 'fajl' })
+        }
+        setCekaSkok(skokNa)
+    }, [skokNa])
+
+    useEffect(() => {
+        if (!editor || !cekaSkok || izabran?.putanja !== cekaSkok.putanja) return
+        editor.revealLineInCenter(cekaSkok.linija)
+        editor.setPosition({ lineNumber: cekaSkok.linija, column: 1 })
+        editor.focus()
+        setCekaSkok(null)
+    }, [editor, cekaSkok, izabran, sadrzaj])
 
     async function sacuvaj() {
         if (readOnly || !izabran || !izmenjen) return
