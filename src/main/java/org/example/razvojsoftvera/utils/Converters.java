@@ -212,4 +212,21 @@ public final class Converters {
                 grupa.getZadatak().getNaziv()
         );
     }
+
+    public static MojRadResponse toMojRadResponse(Rad rad){
+        Grupa grupa = rad.getGrupa();
+        Ispit ispit = grupa.getTermin().getIspit();
+
+        return new MojRadResponse(
+                rad.getId(),
+                ispit.getPredmet().getNaziv(),
+                ispit.getIspitniRok().getNaziv(),
+                grupa.getZadatak().getNaziv(),
+                grupa.getNaziv(),
+                grupa.getTermin().getPocetakIzrade(),
+                rad.getStatusRada(),
+                rad.getPoeni()
+        );
+    }
+
 }

@@ -13,6 +13,10 @@ function PrijavaNaPolaganje({ onPrijavljen }){
     const [terminId, setTerminId] = useState('')
     const [grupaId, setGrupaId] = useState('')
     const [ucionica, setUcionica] = useState('')
+    const [ime, setIme] = useState('')
+    const [prezime, setPrezime] = useState('')
+    const [indeks, setIndeks] = useState('')
+    const [izNaloga, setIzNaloga] = useState(false)
     const [greska, setGreska] = useState('')
     const [salje, setSalje] = useState(false)
 
@@ -48,6 +52,18 @@ function PrijavaNaPolaganje({ onPrijavljen }){
         ucitajGrupe()
     }, [terminId])
 
+    useEffect(() => {
+        async function popuniIzNaloga() {
+            const nalog = await window.sistem.procitajNalog()
+            if (!nalog) return
+            setIme(nalog.inicijal + '.')
+            setPrezime(nalog.prezime)
+            setIndeks(nalog.smer + ' ' + nalog.broj + '/' + nalog.godinaUpisa)
+            setIzNaloga(true)
+        }
+        popuniIzNaloga()
+    }, [])
+
     function promeniTermin(e) {
         setTerminId(e.target.value)
         setGrupaId('')
@@ -79,6 +95,21 @@ function PrijavaNaPolaganje({ onPrijavljen }){
     return (
         <form onSubmit={pocni} style={{maxWidth: 420, padding: 16, display: 'flex', flexDirection: 'column', gap: 12}}>
             <h2>Prijava na polaganje</h2>
+
+            {izNaloga && <p>Podaci su popunjeni iz naloga na računaru.</p>}
+
+            <label style={polje}>
+                Ime
+                <input value={ime} onChange={(e) => setIme(e.target.value)} required />
+            </label>
+            <label style={polje}>
+                Prezime
+                <input value={prezime} onChange={(e) => setPrezime(e.target.value)} required />
+            </label>
+            <label style={polje}>
+                Indeks
+                <input value={indeks} onChange={(e) => setIndeks(e.target.value)} placeholder="npr. SI 18/2024" required />
+            </label>
 
             <label style={polje}>
                 Termin

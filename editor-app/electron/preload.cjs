@@ -8,5 +8,6 @@ contextBridge.exposeInMainWorld('sistem', {
     pisiFajl: (putanja, sadrzaj) => ipcRenderer.invoke('fs:pisiFajl', putanja, sadrzaj),
     napraviRadniFolder: (ime) => ipcRenderer.invoke('zip:napraviRadniFolder', ime),
     raspakujZip: (bajtovi, folder) => ipcRenderer.invoke('zip:raspakuj', bajtovi, folder),
-    spakujZip: (folder) => ipcRenderer.invoke('zip:spakuj', folder)
+    spakujZip: (folder) => ipcRenderer.invoke('zip:spakuj', folder),
+    procitajNalog: () => ipcRenderer.invoke('os:nalog')
 })

@@ -100,4 +100,13 @@ public interface RadRepository extends JpaRepository<Rad, Long> {
     """)
     Optional<Rad> findByIspitIdAndStudentId(@Param("ispitId") Long ispitId,
                                             @Param("studentId") Long studentId);
+
+    @EntityGraph(attributePaths = {
+            "grupa.zadatak",
+            "grupa.termin.ispit.predmet",
+            "grupa.termin.ispit.ispitniRok"
+    })
+    List<Rad> findAllByPrijava_StudentIndeks_Student_Korisnik_IdOrderByIdDesc(Long korisnikId);
+
+
 }

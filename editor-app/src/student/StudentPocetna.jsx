@@ -2,8 +2,10 @@ import { useState } from 'react'
 import PrijavaNaPolaganje from './PrijavaNaPolaganje.jsx'
 import CodeEditor from "../shared/CodeEditor.jsx";
 import { api } from "../shared/api.js"
+import MojiRadovi from './MojiRadovi.jsx'
 
 function StudentPocetna() {
+    const [prikaz, setPrikaz] = useState('prijava')
     const [polaganje, setPolaganje] = useState(null)
     const [folder, setFolder] = useState(null)
     const [nesacuvano, setNesacuvano] = useState(false)
@@ -52,11 +54,15 @@ function StudentPocetna() {
     }
 
     if (!polaganje) {
-        return <PrijavaNaPolaganje onPrijavljen={setPolaganje} />
-    }
+        return (
+            <div>
+                <button onClick={() => setPrikaz('prijava')}>Polaganje</button>
+                <button onClick={() => setPrikaz('radovi')}>Moji radovi</button>
 
-    if (!polaganje) {
-        return <PrijavaNaPolaganje onPrijavljen={setPolaganje} />
+                {prikaz === 'prijava' && <PrijavaNaPolaganje onPrijavljen={setPolaganje} />}
+                {prikaz === 'radovi' && <MojiRadovi />}
+            </div>
+        )
     }
 
     if (predaja) {

@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.razvojsoftvera.requests.PolaganjeStartRequest;
 import org.example.razvojsoftvera.requests.PredajaCreateRequest;
+import org.example.razvojsoftvera.responses.MojRadResponse;
 import org.example.razvojsoftvera.responses.PolaganjeResponse;
 import org.example.razvojsoftvera.responses.PredajaResponse;
 import org.example.razvojsoftvera.services.PolaganjeService;
@@ -11,6 +12,8 @@ import org.example.razvojsoftvera.utils.Converters;
 import org.springframework.core.io.Resource;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -46,4 +49,18 @@ public class PolaganjeController {
             ){
         return Converters.toPredajaResponse(polaganjeService.predaja(radId, request));
     }
+
+    @GetMapping("/moji-radovi")
+    public List<MojRadResponse> mojiRadovi(){
+        return Converters.toList(polaganjeService.mojiRadovi(), Converters::toMojRadResponse);
+    }
+
+    @GetMapping("/{radId}/moje-resenje")
+    public ResponseEntity<Resource> mojeResenje(@PathVariable Long radId){
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_OCTET_STREAM)
+                .body(polaganjeService.mojeResenje(radId));
+    }
+
+
 }

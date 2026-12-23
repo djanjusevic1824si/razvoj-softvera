@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -171,6 +172,29 @@ public class PolaganjeService {
         if (!sada.isBefore(termin.getKrajIzrade().plus(tolerancija))){
             throw new ConflictException("Vreme za predaju je isteklo");
         }
+    }
+
+    public List<Rad> mojiRadovi(){
+        Long korisnikId = pristupService.ulogovaniStudentKorisnikId();
+        return radRepository.findAllByPrijava_StudentIndeks_Student_Korisnik_IdOrderByIdDesc(korisnikId);
+    }
+
+
+
+    public Resource mojeResenje(Long radId){
+        Rad rad = radRepository.findById(radId)
+                .orElseThrow(() -> new ResourceNotFoundException("Rad ne postoji"));
+
+        Long vlasnik = rad.getPrijava().getStudentIndeks().getStudent().getKorisnik().getId();
+
+        if (!vlasnik.equals(pristupService.ulogovaniStudentKorisnikId())){
+            throw new ForbiddenException("Ovo nije Vas rad");
+        }
+
+        Predaja konacna = predajaRepository.findByRad_IdAndTipPredaje(radId, TipPredaje.KONACNA)
+                .orElseThrow(() -> new ConflictException("Rad jos uvek nije predat"));
+
+        return skladiste.ucitaj(konacna.getPutanjaResenja());
     }
 }
 

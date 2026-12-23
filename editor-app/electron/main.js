@@ -2,6 +2,8 @@ import { app, BrowserWindow, ipcMain, dialog } from 'electron'
 import path from 'node:path'
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises'
 import AdmZip from "adm-zip";
+import os from 'node:os'
+import { procitajNalog } from './nalog.js'
 
 const dozvoljeniFolderi = new Set()
 const preskoci = new Set(['node_modules', 'target'])
@@ -33,6 +35,7 @@ async function citajStablo(folder) {
 }
 
 function registrujIpc() {
+    ipcMain.handle('os:nalog', () => procitajNalog(process.env.RAF_NALOG ?? os.userInfo().username))
     ipcMain.handle('ping', () => 'pong iz main procesa')
 
     ipcMain.handle('fs:izaberiFolder', async () => {
