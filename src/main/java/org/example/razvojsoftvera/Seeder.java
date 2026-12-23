@@ -181,7 +181,7 @@ public class Seeder implements CommandLineRunner {
 
             Termin termin = new Termin();
             termin.setPocetakIzrade(pocetak);
-            termin.setKrajIzrade(pocetak.plusMinutes(18));
+            termin.setKrajIzrade(pocetak.plusHours(2));
             termin.setIspit(ispit);
             termin = terminRepository.save(termin);
 
