@@ -17,7 +17,7 @@ function jezikZaFajl(ime) {
 }
 
 
-function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa }) {
+function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa, onIzmena}) {
     const [stablo, setStablo] = useState([])
     const [izabran, setIzabran] = useState(null)
     const [sadrzaj, setSadrzaj] = useState('')
@@ -61,6 +61,10 @@ function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, sko
         })
         return () => slusalac.dispose()
     }, [editor, izabran, onKlikNaLiniju]);
+
+    useEffect(() => {
+        if (onIzmena) onIzmena(izmenjen)
+    }, [izmenjen, onIzmena])
 
     useEffect(() => {
         if (!skokNa) return
