@@ -1,4 +1,4 @@
-import { useEffect,  useState } from "react";
+import { useEffect, useState,  useRef } from "react";
 import * as monaco from 'monaco-editor'
 import Editor from "@monaco-editor/react";
 import './monacoPodesavanja.js'
@@ -17,13 +17,14 @@ function jezikZaFajl(ime) {
 }
 
 
-function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa, onIzmena}) {
+function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa, onIzmena, visina = 600 }) {
     const [stablo, setStablo] = useState([])
     const [izabran, setIzabran] = useState(null)
     const [sadrzaj, setSadrzaj] = useState('')
     const [izmenjen, setIzmenjen] = useState(false)
     const [editor, setEditor] = useState(null)
     const [cekaSkok, setCekaSkok] = useState(null)
+    const najnovijiTekst = useRef('')
 
     useEffect(() => {
         async function ucitajStablo(){
@@ -85,18 +86,26 @@ function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, sko
     async function sacuvaj() {
         if (readOnly || !izabran || !izmenjen) return
         await window.sistem.pisiFajl(izabran.putanja, sadrzaj)
-        setIzmenjen(false)
+        if (najnovijiTekst.current === sadrzaj) setIzmenjen(false)
     }
+
+    useEffect(() => {
+        if (!izmenjen || readOnly) return
+        const odbrojavanje = setTimeout(sacuvaj, 2000)
+        return () => clearTimeout(odbrojavanje)
+    }, [sadrzaj, izmenjen, readOnly])
 
     async function otvoriFajl(fajl) {
         await sacuvaj()
         const tekst = await window.sistem.citajFajl(fajl.putanja)
+        najnovijiTekst.current = tekst
         setSadrzaj(tekst)
         setIzabran(fajl)
         setIzmenjen(false)
     }
 
     function promena(noviTekst){
+        najnovijiTekst.current = noviTekst
         setSadrzaj(noviTekst)
         setIzmenjen(true)
     }
@@ -109,7 +118,7 @@ function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, sko
     }
 
     return (
-        <div onKeyDown={tastatura} style={{display:'flex', height: 600, border: '1px solid #ccc'}}>
+        <div onKeyDown={tastatura} style={{display:'flex', height: visina, border: '1px solid #ccc'}}>
             <div style={{width: 250, overflow: 'auto', borderRight: '1px solid #ccc', padding: 8}}>
                 <StabloFajlova
                     stavke={stablo}
@@ -122,8 +131,8 @@ function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, sko
                 {izabran ? (
                     <>
                         <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 8px', borderBottom: '1px solid #ccc' }}>
-                            <span>{izabran.ime}{izmenjen && ' ●'}</span>
-                            <button onClick={sacuvaj} disabled={!izmenjen}>Sacuvaj (Ctrl+S)</button>
+                            <span>{izabran.ime}</span>
+                            {readOnly && <span>Samo za čitanje</span>}
                         </div>
                         <div style={{ flex: 1, minHeight: 0 }}>
                             <Editor

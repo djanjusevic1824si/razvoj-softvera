@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.example.razvojsoftvera.requests.TerminCreateRequest;
 import org.example.razvojsoftvera.requests.TerminUpdateRequest;
 import org.example.razvojsoftvera.responses.TerminResponse;
+import org.example.razvojsoftvera.responses.VremeResponse;
 import org.example.razvojsoftvera.services.TerminService;
 import org.example.razvojsoftvera.utils.Converters;
 import org.springdoc.core.annotations.ParameterObject;
@@ -13,6 +14,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @RestController
@@ -58,4 +60,10 @@ public class TerminController {
     public Page<TerminResponse> findByIspit(@PathVariable Long ispitId, @ParameterObject Pageable pageable) {
         return terminService.findByIspit(ispitId, pageable).map(Converters::toTerminResponse);
     }
+
+    @GetMapping("/{id}/vreme")
+    public VremeResponse vreme(@PathVariable Long id) {
+        return new VremeResponse(terminService.findById(id).getKrajIzrade(), LocalDateTime.now());
+    }
+
 }
