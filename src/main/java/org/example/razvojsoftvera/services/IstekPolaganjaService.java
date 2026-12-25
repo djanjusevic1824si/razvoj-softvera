@@ -29,17 +29,16 @@ public class IstekPolaganjaService {
 
     @Scheduled(fixedDelay = 60000)
     @Transactional
-    public void zatvoriIstekleRadove(){
+    public void zatvoriIstekleRadove() {
 
         LocalDateTime granica = LocalDateTime.now().minus(tolerancija);
         List<Rad> radovi = radRepository.nadjiIstekleRadove(StatusRada.PREUZET, granica);
-        for (Rad rad: radovi){
+        for (Rad rad : radovi) {
             Optional<Predaja> poslednjaPredaja = predajaRepository.findFirstByRad_IdOrderByRedniBrojDesc(rad.getId());
 
-            if (poslednjaPredaja.isPresent()){
+            if (poslednjaPredaja.isPresent()) {
                 poslednjaPredaja.get().setTipPredaje(TipPredaje.KONACNA);
-            }
-            else{
+            } else {
                 Predaja prazna = new Predaja();
                 prazna.setRad(rad);
                 prazna.setRedniBroj(1);

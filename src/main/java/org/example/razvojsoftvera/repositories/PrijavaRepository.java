@@ -21,6 +21,7 @@ public interface PrijavaRepository extends JpaRepository<Prijava, Long> {
     @Override
     @EntityGraph(attributePaths = {"ispit", "studentIndeks.student", "studentIndeks.studijskiProgram"})
     Optional<Prijava> findById(Long id);
+
     boolean existsByIspit_Id(Long ispitId);
 
     @EntityGraph(attributePaths = {"ispit", "studentIndeks.student", "studentIndeks.studijskiProgram"})
@@ -38,9 +39,13 @@ public interface PrijavaRepository extends JpaRepository<Prijava, Long> {
             Long prijavaId,
             Long korisnikId
     );
+
     boolean existsByStudentIndeks_Id(Long studentIndeksId);
+
     boolean existsByStudentIndeks_IdAndIspit_Id(Long studentIndeksId, Long ispitId);
+
     boolean existsByStudentIndeks_IdAndIspit_IdAndIdNot(Long studentIndeksId, Long ispitId, Long id);
+
     long countByIspit_Id(Long ispitId);
 
     Optional<Prijava> findByStudentIndeks_IdAndIspit_Id(Long studentIndeksId, Long ispitId);

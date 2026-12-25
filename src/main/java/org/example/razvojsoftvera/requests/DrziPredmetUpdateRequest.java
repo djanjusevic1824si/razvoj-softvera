@@ -6,4 +6,5 @@ public record DrziPredmetUpdateRequest(
         @NotNull Long nastavnikId,
         @NotNull Long predmetId,
         @NotNull Long studijskiProgramId
-) {}
+) {
+}

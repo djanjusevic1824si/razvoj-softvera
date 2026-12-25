@@ -8,11 +8,11 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table (
+@Table(
         check = {
                 @CheckConstraint(name = "ck_rad_status", constraint = "status_rada in ('PREUZET', 'PREDAT')"),
                 @CheckConstraint(name = "ck_rad_poeni", constraint = "(ocenio_nastavnik_id is null and poeni is null and vreme_ocenjivanja is null)"
-                + "or (ocenio_nastavnik_id is not null and poeni is not null and vreme_ocenjivanja is not null and poeni >= 0)")
+                        + "or (ocenio_nastavnik_id is not null and poeni is not null and vreme_ocenjivanja is not null and poeni >= 0)")
         }
 )
 @Data

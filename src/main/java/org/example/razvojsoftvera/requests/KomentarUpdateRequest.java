@@ -8,4 +8,5 @@ public record KomentarUpdateRequest(
         @NotNull Integer linijaOd,
         @NotNull Integer linijaDo,
         @NotBlank String tekst
-) {}
+) {
+}

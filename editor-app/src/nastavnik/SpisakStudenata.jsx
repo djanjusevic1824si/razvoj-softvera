@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from 'react'
-import { api } from '../shared/api.js'
+import {useCallback, useEffect, useState} from 'react'
+import {api} from '../shared/api.js'
 import IzborIspita from './IzborIspita.jsx'
-import { parsirajSpisak } from './csv.js'
-import { PRAZAN_IZBOR, sadrzaj } from './nastavnikApi.js'
+import {parsirajSpisak} from './csv.js'
+import {PRAZAN_IZBOR, sadrzaj} from './nastavnikApi.js'
 
 function SpisakStudenata() {
     const [izbor, setIzbor] = useState(PRAZAN_IZBOR)
@@ -15,7 +15,8 @@ function SpisakStudenata() {
     useEffect(() => {
         api('/studijski-programi/all')
             .then((lista) => setProgrami(Object.fromEntries(lista.map((p) => [p.id, p.oznaka]))))
-            .catch(() => {})
+            .catch(() => {
+            })
     }, [])
 
     const ucitajPrijavljene = useCallback(async (ispitId) => {
@@ -34,8 +35,8 @@ function SpisakStudenata() {
         const fajl = e.target.files[0]
         e.target.value = ''
         if (!fajl) return
-        const { stavke, greske } = parsirajSpisak(await fajl.text())
-        setUcitano({ imeFajla: fajl.name, stavke, greske })
+        const {stavke, greske} = parsirajSpisak(await fajl.text())
+        setUcitano({imeFajla: fajl.name, stavke, greske})
         setRezultat(null)
         setPoruka('')
     }
@@ -44,7 +45,7 @@ function SpisakStudenata() {
         try {
             const rez = await api(`/prijave/ispit/${izbor.ispitId}/unesi-spisak`, {
                 method: 'POST',
-                body: JSON.stringify({ spisakIndeksa: ucitano.stavke }),
+                body: JSON.stringify({spisakIndeksa: ucitano.stavke}),
             })
             setRezultat(rez)
             setUcitano(null)
@@ -59,11 +60,11 @@ function SpisakStudenata() {
     return (
         <div className="nastavnik-forma">
             <h2>Spisak prijavljenih studenata</h2>
-            <IzborIspita vrednost={izbor} onPromena={setIzbor} saTerminom={false} />
+            <IzborIspita vrednost={izbor} onPromena={setIzbor} saTerminom={false}/>
 
             <label>
                 CSV fajl (program,broj,godina ili "RN 12/2023" po redu)
-                <input type="file" accept=".csv,.txt" onChange={izaberiCsv} disabled={!izbor.ispitId} />
+                <input type="file" accept=".csv,.txt" onChange={izaberiCsv} disabled={!izbor.ispitId}/>
             </label>
 
             {ucitano && (
@@ -97,16 +98,20 @@ function SpisakStudenata() {
                     <h3>Prijavljeni ({lista.length})</h3>
                     <table className="tabela">
                         <thead>
-                            <tr><th>Indeks</th><th>Ime</th><th>Prezime</th></tr>
+                        <tr>
+                            <th>Indeks</th>
+                            <th>Ime</th>
+                            <th>Prezime</th>
+                        </tr>
                         </thead>
                         <tbody>
-                            {lista.map((p) => (
-                                <tr key={p.id}>
-                                    <td>{programi[p.studijskiProgramId] ?? '?'} {p.brojIndeksa}/{p.godinaUpisa}</td>
-                                    <td>{p.ime}</td>
-                                    <td>{p.prezime}</td>
-                                </tr>
-                            ))}
+                        {lista.map((p) => (
+                            <tr key={p.id}>
+                                <td>{programi[p.studijskiProgramId] ?? '?'} {p.brojIndeksa}/{p.godinaUpisa}</td>
+                                <td>{p.ime}</td>
+                                <td>{p.prezime}</td>
+                            </tr>
+                        ))}
                         </tbody>
                     </table>
                 </>

@@ -1,4 +1,3 @@
-
 const SLOVA = 'A-Za-zČĆŽŠĐčćžšđ'
 const PROGRAM = `[${SLOVA}][${SLOVA}0-9]*`
 const GODINA = '(\\d{2}|\\d{4})\\b'
@@ -25,12 +24,12 @@ export function parsirajSpisak(tekst) {
         }
 
         const godina = Number(m[3].length === 2 ? '20' + m[3] : m[3])
-        const stavka = { program: m[1].toUpperCase(), broj: Number(m[2]), godinaUpisa: godina }
+        const stavka = {program: m[1].toUpperCase(), broj: Number(m[2]), godinaUpisa: godina}
         const kljuc = `${stavka.program} ${stavka.broj}/${stavka.godinaUpisa}`
         if (vidjeno.has(kljuc)) return
         vidjeno.add(kljuc)
         stavke.push(stavka)
     })
 
-    return { stavke, greske }
+    return {stavke, greske}
 }

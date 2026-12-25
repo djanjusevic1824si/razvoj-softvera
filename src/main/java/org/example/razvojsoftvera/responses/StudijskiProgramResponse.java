@@ -4,4 +4,5 @@ public record StudijskiProgramResponse(
         Long id,
         String oznaka,
         String naziv
-){}
+) {
+}

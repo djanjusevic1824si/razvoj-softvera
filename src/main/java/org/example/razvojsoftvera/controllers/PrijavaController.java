@@ -80,7 +80,7 @@ public class PrijavaController {
     public SpisakPrijavaResponse unesiSpisak(
             @PathVariable Long ispitId,
             @Valid @RequestBody SpisakPrijavaRequest request
-            ){
+    ) {
         return prijavaService.unesiSpisak(ispitId, request);
     }
 

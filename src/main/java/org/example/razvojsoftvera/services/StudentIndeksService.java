@@ -155,23 +155,23 @@ public class StudentIndeksService {
     }
 
     @PreAuthorize("""
-        hasRole('NASTAVNIK')
-        or (
-            hasRole('STUDENT')
-            and @pristupService.jeSvojIndeks(#p0, authentication)
-        )
-        """)
+            hasRole('NASTAVNIK')
+            or (
+                hasRole('STUDENT')
+                and @pristupService.jeSvojIndeks(#p0, authentication)
+            )
+            """)
     public StudentIndeks findById(Long id) {
         return findByIdOrThrow(id);
     }
 
     @PreAuthorize("""
-        hasRole('NASTAVNIK')
-        or (
-            hasRole('STUDENT')
-            and @pristupService.jeSvojProfil(#p0, authentication)
-        )
-        """)
+            hasRole('NASTAVNIK')
+            or (
+                hasRole('STUDENT')
+                and @pristupService.jeSvojProfil(#p0, authentication)
+            )
+            """)
     public Page<StudentIndeks> findByStudent(
             Long studentId,
             Pageable pageable

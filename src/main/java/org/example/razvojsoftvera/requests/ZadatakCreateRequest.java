@@ -9,4 +9,5 @@ public record ZadatakCreateRequest(
         @NotBlank String naziv,
         String opis,
         @NotNull @Schema(type = "string", format = "binary") MultipartFile fajl
-) {}
+) {
+}

@@ -11,4 +11,5 @@ public record PredajaResponse(
         TipPredaje tipPredaje,
         LocalDateTime vreme,
         String putanjaResenja
-) {}
+) {
+}

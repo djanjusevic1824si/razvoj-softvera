@@ -1,6 +1,6 @@
-import { app, BrowserWindow, ipcMain, dialog } from 'electron'
+import {app, BrowserWindow, dialog, ipcMain} from 'electron'
 import path from 'node:path'
-import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises'
+import {mkdir, readdir, readFile, writeFile} from 'node:fs/promises'
 import AdmZip from "adm-zip";
 import os from 'node:os'
 import { procitajNalog } from './nalog.js'
@@ -18,15 +18,15 @@ function proveriPutanju(putanja) {
 }
 
 async function citajStablo(folder) {
-    const stavke = await readdir(folder, { withFileTypes: true })
+    const stavke = await readdir(folder, {withFileTypes: true})
     const rezultat = []
     for (const s of stavke) {
         if (s.name.startsWith('.') || preskoci.has(s.name)) continue
         const putanja = path.join(folder, s.name)
         if (s.isDirectory()) {
-            rezultat.push({ ime: s.name, putanja, tip: 'folder', deca: await citajStablo(putanja) })
+            rezultat.push({ime: s.name, putanja, tip: 'folder', deca: await citajStablo(putanja)})
         } else {
-            rezultat.push({ ime: s.name, putanja, tip: 'fajl' })
+            rezultat.push({ime: s.name, putanja, tip: 'fajl'})
         }
     }
     return rezultat.sort((a, b) =>
@@ -39,7 +39,7 @@ function registrujIpc() {
     ipcMain.handle('ping', () => 'pong iz main procesa')
 
     ipcMain.handle('fs:izaberiFolder', async () => {
-        const rez = await dialog.showOpenDialog({ properties: ['openDirectory'] })
+        const rez = await dialog.showOpenDialog({properties: ['openDirectory']})
         if (rez.canceled) return null
         const folder = path.resolve(rez.filePaths[0])
         dozvoljeniFolderi.add(folder)
@@ -55,7 +55,7 @@ function registrujIpc() {
     ipcMain.handle('zip:napraviRadniFolder', async (_e, ime) => {
         const cistoIme = ime.replace(/[^a-zA-Z0-9_-]/g, '_')
         const folder = path.join(app.getPath('documents'), 'RAF_LMS', cistoIme)
-        await mkdir(folder,  { recursive: true })
+        await mkdir(folder, {recursive: true})
         dozvoljeniFolderi.add(folder)
         return folder
     })
@@ -67,7 +67,7 @@ function registrujIpc() {
 
     ipcMain.handle('zip:spakuj', (_e, folder) => {
         const zip = new AdmZip();
-        zip.addLocalFolder(proveriPutanju(folder),'',(ime) =>
+        zip.addLocalFolder(proveriPutanju(folder), '', (ime) =>
             !ime.split(/[\\/]/).some((deo) => preskoci.has(deo))
         )
         return zip.toBuffer()

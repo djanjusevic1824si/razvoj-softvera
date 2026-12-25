@@ -32,11 +32,24 @@ public class ResenjaService {
     private final PristupService pristupService;
     private final SkladisteFajlova skladiste;
 
-    public record StavkaZipa(String imeUZipu, Resource fajl) {}
-    public record SadrzajZipa(List<StavkaZipa> fajlovi, List<String> nedostaju) {}
+    public record StavkaZipa(String imeUZipu, Resource fajl) {
+    }
+
+    public record SadrzajZipa(List<StavkaZipa> fajlovi, List<String> nedostaju) {
+    }
 
     public List<ResenjeResponse> sve(Long ispitId, Long grupaId) {
         return predajaRepository.konacnePredajeSve(ispitId, grupaId);
+    }
+
+    public List<ResenjeResponse> filtrirano(Long ispitId, Long grupaId, Long terminId,
+                                            String ucionica, String student) {
+        return predajaRepository.konacnePredajeFiltrirano(
+                ispitId, grupaId, terminId, prazanUNull(ucionica), prazanUNull(student));
+    }
+
+    private static String prazanUNull(String s) {
+        return (s == null || s.isBlank()) ? null : s.trim();
     }
 
     @Transactional
@@ -73,13 +86,13 @@ public class ResenjaService {
     }
 
     @PreAuthorize("""
-        hasRole('NASTAVNIK')
-        or (
-            hasRole('STUDENT')
-            and @pristupService.jeSvojeResenje(#p0, authentication)
-        )
-        """)
-    public Rad mojeResenje(Long ispitId){
+            hasRole('NASTAVNIK')
+            or (
+                hasRole('STUDENT')
+                and @pristupService.jeSvojeResenje(#p0, authentication)
+            )
+            """)
+    public Rad mojeResenje(Long ispitId) {
         Long studentId = pristupService.studentId(SecurityContextHolder.getContext().getAuthentication());
         return radRepository.findByIspitIdAndStudentId(ispitId, studentId)
                 .orElseThrow(() -> new ResourceNotFoundException("Ne postoji rad trazenog studenta"));

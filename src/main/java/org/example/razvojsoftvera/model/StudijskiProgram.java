@@ -8,12 +8,12 @@ import lombok.Data;
 public class StudijskiProgram {
 
     @Id
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column (nullable = false, unique = true)
+    @Column(nullable = false, unique = true)
     private String oznaka;
 
-    @Column (nullable = false)
+    @Column(nullable = false)
     private String naziv;
 }

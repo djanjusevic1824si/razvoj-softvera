@@ -11,4 +11,5 @@ public record KomentarResponse(
         Integer linijaDo,
         String tekst,
         LocalDateTime vremePostavljanja
-) {}
+) {
+}

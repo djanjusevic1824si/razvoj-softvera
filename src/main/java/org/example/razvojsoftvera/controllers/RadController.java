@@ -3,7 +3,6 @@ package org.example.razvojsoftvera.controllers;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.razvojsoftvera.requests.RadCreateRequest;
-import org.example.razvojsoftvera.requests.RadOcenaRequest;
 import org.example.razvojsoftvera.requests.RadUpdateRequest;
 import org.example.razvojsoftvera.responses.RadResponse;
 import org.example.razvojsoftvera.services.RadService;
@@ -75,14 +74,14 @@ public class RadController {
     }
 
     @GetMapping("/{id}/preuzmi-resenje")
-    public ResponseEntity<Resource> preuzmiResenje(@PathVariable Long id){
+    public ResponseEntity<Resource> preuzmiResenje(@PathVariable Long id) {
         Resource fajl = radService.preuzmiResenje(id);
 
         return ResponseEntity.ok()
                 .contentType(MediaType.APPLICATION_OCTET_STREAM)
                 .header(HttpHeaders.CONTENT_DISPOSITION,
                         ContentDisposition.attachment()
-                                .filename("resenje-rad-"+id+".zip")
+                                .filename("resenje-rad-" + id + ".zip")
                                 .build()
                                 .toString())
                 .body(fajl);

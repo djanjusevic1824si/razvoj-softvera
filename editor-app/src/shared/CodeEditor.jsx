@@ -1,4 +1,4 @@
-import { useEffect, useState,  useRef } from "react";
+import { useEffect,  useState } from "react";
 import * as monaco from 'monaco-editor'
 import Editor from "@monaco-editor/react";
 import './monacoPodesavanja.js'
@@ -17,7 +17,7 @@ function jezikZaFajl(ime) {
 }
 
 
-function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa, onIzmena, visina = 600 }) {
+function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa }) {
     const [stablo, setStablo] = useState([])
     const [izabran, setIzabran] = useState(null)
     const [sadrzaj, setSadrzaj] = useState('')

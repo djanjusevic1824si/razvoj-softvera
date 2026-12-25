@@ -172,7 +172,7 @@ public class IspitniRokService {
         }
     }
 
-    private IspitniRok findByIdOrThrow(Long id){
+    private IspitniRok findByIdOrThrow(Long id) {
         return ispitniRokRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ispitni rok sa id " + id + " ne postoji"));
     }

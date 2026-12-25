@@ -15,4 +15,5 @@ public record RadResponse(
         BigDecimal poeni,
         Long ocenioNastavnikId,
         LocalDateTime vremeOcenjivanja
-) {}
+) {
+}

@@ -50,11 +50,11 @@ public interface StudentIndeksRepository
     );
 
     @Query("""
-            select si from StudentIndeks si
-            where upper(si.studijskiProgram.oznaka) = upper(:oznaka)
-            and si.broj = :broj
-            and si.godinaUpisa = :godinaUpisa 
-""")
+                        select si from StudentIndeks si
+                        where upper(si.studijskiProgram.oznaka) = upper(:oznaka)
+                        and si.broj = :broj
+                        and si.godinaUpisa = :godinaUpisa 
+            """)
     Optional<StudentIndeks> nadjiPoOznaci(
             String oznaka, Integer broj, Integer godinaUpisa
     );

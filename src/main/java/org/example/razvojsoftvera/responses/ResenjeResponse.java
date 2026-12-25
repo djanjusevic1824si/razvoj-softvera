@@ -9,4 +9,5 @@ public record ResenjeResponse(
         String ime, String prezime, String grupa,
         String putanjaResenja, LocalDateTime vremePredaje,
         BigDecimal poeni, LocalDateTime vremeOcenjivanja
-){ }
+) {
+}

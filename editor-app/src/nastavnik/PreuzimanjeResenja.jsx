@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { api } from '../shared/api.js'
+import {useState} from 'react'
+import {api} from '../shared/api.js'
 import IzborIspita from './IzborIspita.jsx'
-import { PRAZAN_IZBOR, bezbednoIme, formatVreme, preuzmiBajtove, punaPutanja, upitZaResenja } from './nastavnikApi.js'
+import {bezbednoIme, formatVreme, PRAZAN_IZBOR, preuzmiBajtove, punaPutanja, upitZaResenja} from './nastavnikApi.js'
 
 function PreuzimanjeResenja() {
     const [izbor, setIzbor] = useState(PRAZAN_IZBOR)
@@ -17,7 +17,7 @@ function PreuzimanjeResenja() {
         setNapredak('')
         setGreske([])
         try {
-            setResenja(await api(upitZaResenja(izbor, { ucionica, student })))
+            setResenja(await api(upitZaResenja(izbor, {ucionica, student})))
         } catch (err) {
             setGreske([err.message])
         }
@@ -49,15 +49,16 @@ function PreuzimanjeResenja() {
             <h2>Preuzimanje rešenja</h2>
 
             <form onSubmit={pretrazi}>
-                <IzborIspita vrednost={izbor} onPromena={setIzbor} saGrupom opcionalno />
+                <IzborIspita vrednost={izbor} onPromena={setIzbor} saGrupom opcionalno/>
                 <div className="izbor-ispita">
                     <label>
                         Učionica
-                        <input value={ucionica} onChange={(e) => setUcionica(e.target.value)} placeholder="npr. RAF1" />
+                        <input value={ucionica} onChange={(e) => setUcionica(e.target.value)} placeholder="npr. RAF1"/>
                     </label>
                     <label>
                         Student
-                        <input value={student} onChange={(e) => setStudent(e.target.value)} placeholder="ime, prezime ili RN 12/2023" />
+                        <input value={student} onChange={(e) => setStudent(e.target.value)}
+                               placeholder="ime, prezime ili RN 12/2023"/>
                     </label>
                 </div>
                 <button type="submit" disabled={!izbor.ispitId}>Prikaži rešenja</button>
@@ -70,18 +71,24 @@ function PreuzimanjeResenja() {
                         <>
                             <table className="tabela">
                                 <thead>
-                                    <tr><th>Student</th><th>Indeks</th><th>Grupa</th><th>Predato</th><th>Poeni</th></tr>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Indeks</th>
+                                    <th>Grupa</th>
+                                    <th>Predato</th>
+                                    <th>Poeni</th>
+                                </tr>
                                 </thead>
                                 <tbody>
-                                    {resenja.map((r) => (
-                                        <tr key={r.predajaId}>
-                                            <td>{r.ime} {r.prezime}</td>
-                                            <td>{r.studijskiProgram} {r.broj}/{r.godinaUpisa}</td>
-                                            <td>{r.grupa}</td>
-                                            <td>{formatVreme(r.vremePredaje)}</td>
-                                            <td>{r.poeni ?? '—'}</td>
-                                        </tr>
-                                    ))}
+                                {resenja.map((r) => (
+                                    <tr key={r.predajaId}>
+                                        <td>{r.ime} {r.prezime}</td>
+                                        <td>{r.studijskiProgram} {r.broj}/{r.godinaUpisa}</td>
+                                        <td>{r.grupa}</td>
+                                        <td>{formatVreme(r.vremePredaje)}</td>
+                                        <td>{r.poeni ?? '—'}</td>
+                                    </tr>
+                                ))}
                                 </tbody>
                             </table>
                             <button onClick={preuzmi} disabled={radi}>

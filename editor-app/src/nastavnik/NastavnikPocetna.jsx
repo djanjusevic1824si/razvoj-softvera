@@ -1,4 +1,4 @@
-import { NavLink, Navigate, Route, Routes } from 'react-router'
+import {Navigate, NavLink, Route, Routes} from 'react-router'
 import NoviZadatak from './NoviZadatak.jsx'
 import SpisakStudenata from './SpisakStudenata.jsx'
 import PreuzimanjeResenja from './PreuzimanjeResenja.jsx'
@@ -16,11 +16,11 @@ function NastavnikPocetna() {
             </nav>
 
             <Routes>
-                <Route index element={<Navigate to="zadatak" replace />} />
-                <Route path="zadatak" element={<NoviZadatak />} />
-                <Route path="spisak" element={<SpisakStudenata />} />
-                <Route path="preuzimanje" element={<PreuzimanjeResenja />} />
-                <Route path="pregled" element={<PregledResenja />} />
+                <Route index element={<Navigate to="zadatak" replace/>}/>
+                <Route path="zadatak" element={<NoviZadatak/>}/>
+                <Route path="spisak" element={<SpisakStudenata/>}/>
+                <Route path="preuzimanje" element={<PreuzimanjeResenja/>}/>
+                <Route path="pregled" element={<PregledResenja/>}/>
             </Routes>
         </div>
     )

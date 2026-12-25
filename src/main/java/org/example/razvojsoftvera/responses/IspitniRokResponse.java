@@ -8,4 +8,5 @@ public record IspitniRokResponse(
         String skolskaGodina,
         LocalDate datumOd,
         LocalDate datumDo
-) { }
+) {
+}

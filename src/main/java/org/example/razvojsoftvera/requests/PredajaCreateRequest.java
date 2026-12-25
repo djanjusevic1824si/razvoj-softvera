@@ -8,4 +8,5 @@ import org.springframework.web.multipart.MultipartFile;
 public record PredajaCreateRequest(
         @NotNull TipPredaje tipPredaje,
         @NotNull @Schema(type = "string", format = "binary") MultipartFile fajl
-) {}
+) {
+}

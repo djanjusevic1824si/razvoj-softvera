@@ -48,7 +48,7 @@ public class KomentarService {
                         "Rad ne postoji"
                 ));
 
-        if (rad.getStatusRada() != StatusRada.PREDAT){
+        if (rad.getStatusRada() != StatusRada.PREDAT) {
             throw new BadRequestException("Komentar se moze dodati samo na predat rad");
         }
 

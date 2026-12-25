@@ -1,9 +1,9 @@
-import { useState } from 'react'
-import { HashRouter, Routes, Route, Navigate } from 'react-router'
+import {useState} from 'react'
+import {HashRouter, Navigate, Route, Routes} from 'react-router'
 import Login from './Login.jsx'
 import StudentPocetna from './student/StudentPocetna.jsx'
 import NastavnikPocetna from './nastavnik/NastavnikPocetna.jsx'
-import { procitajKorisnika, obrisiToken } from './shared/auth.js'
+import {obrisiToken, procitajKorisnika} from './shared/auth.js'
 
 function App() {
     const [korisnik, setKorisnik] = useState(() => procitajKorisnika())
@@ -14,7 +14,7 @@ function App() {
     }
 
     if (!korisnik) {
-        return <Login onUspeh={setKorisnik} />
+        return <Login onUspeh={setKorisnik}/>
     }
 
     const pocetna = korisnik.uloga === 'STUDENT' ? '/student' : '/nastavnik'
@@ -28,12 +28,12 @@ function App() {
 
             <Routes>
                 {korisnik.uloga === 'STUDENT' && (
-                    <Route path="/student/*" element={<StudentPocetna />} />
+                    <Route path="/student/*" element={<StudentPocetna/>}/>
                 )}
                 {korisnik.uloga === 'NASTAVNIK' && (
-                    <Route path="/nastavnik/*" element={<NastavnikPocetna />} />
+                    <Route path="/nastavnik/*" element={<NastavnikPocetna/>}/>
                 )}
-                <Route path="*" element={<Navigate to={pocetna} replace />} />
+                <Route path="*" element={<Navigate to={pocetna} replace/>}/>
             </Routes>
         </HashRouter>
     )

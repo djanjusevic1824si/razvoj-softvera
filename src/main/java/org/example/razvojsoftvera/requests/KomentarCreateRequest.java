@@ -9,4 +9,5 @@ public record KomentarCreateRequest(
         @NotNull Integer linijaOd,
         @NotNull Integer linijaDo,
         @NotBlank String tekst
-) {}
+) {
+}

@@ -7,4 +7,5 @@ public record GrupaUpdateRequest(
         @NotBlank String naziv,
         @NotNull Long terminId,
         @NotNull Long zadatakId
-) {}
+) {
+}

@@ -7,4 +7,5 @@ public record TerminResponse(
         LocalDateTime pocetakIzrade,
         LocalDateTime krajIzrade,
         IspitResponse ispit
-) { }
+) {
+}

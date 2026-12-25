@@ -40,10 +40,10 @@ public class PristupService {
     public boolean jeSvojeResenje(
             Long ispitId,
             Authentication authentication
-    ){
+    ) {
         Long korisnikId = korisnikIdIzTokenaStudent(authentication);
 
-        if(korisnikId == null)
+        if (korisnikId == null)
             return false;
 
         return radRepository.existsZaIspitIKorisnika(ispitId, korisnikId);
@@ -115,8 +115,8 @@ public class PristupService {
             return null;
         }
     }
-    
-    public Long ulogovaniStudentKorisnikId(){
+
+    public Long ulogovaniStudentKorisnikId() {
         Long korisnikId = korisnikIdIzTokenaStudent(
                 SecurityContextHolder.getContext().getAuthentication()
         );
@@ -161,12 +161,12 @@ public class PristupService {
         }
     }
 
-    public Long ulogovaniNastavnikKorisnikId(){
+    public Long ulogovaniNastavnikKorisnikId() {
         Long korisnikId = korisnikIdIzTokenaNastavnik(
                 SecurityContextHolder.getContext().getAuthentication()
         );
 
-        if (korisnikId == null){
+        if (korisnikId == null) {
             throw new UnauthorizedException("Niste ulogovani kao nastavnik");
         }
         return korisnikId;
@@ -181,9 +181,9 @@ public class PristupService {
                 .orElseThrow(() -> new UnauthorizedException("Korisnik nije student"));
     }
 
-    public Long nastavnikId(Authentication authentication){
+    public Long nastavnikId(Authentication authentication) {
         Long korisnikId = korisnikIdIzTokenaNastavnik(authentication);
-        if (korisnikId == null){
+        if (korisnikId == null) {
             throw new ResourceNotFoundException("Korisnik ne postoji");
         }
         return nastavnikRepository.findIdByKorisnikId(korisnikId)

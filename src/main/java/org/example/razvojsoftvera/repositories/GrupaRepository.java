@@ -23,7 +23,9 @@ public interface GrupaRepository extends JpaRepository<Grupa, Long> {
     Optional<Grupa> findById(Long id);
 
     boolean existsByTermin_Id(Long terminId);
+
     boolean existsByTermin_IdAndNaziv(Long terminId, String naziv);
+
     boolean existsByTermin_IdAndNazivAndIdNot(Long terminId, String naziv, Long id);
 
     @EntityGraph(attributePaths = {"termin", "zadatak"})

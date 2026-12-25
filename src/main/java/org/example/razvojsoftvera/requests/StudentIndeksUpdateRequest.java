@@ -8,4 +8,5 @@ public record StudentIndeksUpdateRequest(
         @NotNull Boolean aktivan,
         @NotNull Long studentId,
         @NotNull Long studijskiProgramId
-) {}
+) {
+}

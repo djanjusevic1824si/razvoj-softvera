@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react'
-import { api } from '../shared/api.js'
-import { sadrzaj } from './nastavnikApi.js'
+import {useEffect, useState} from 'react'
+import {api} from '../shared/api.js'
+import {sadrzaj} from './nastavnikApi.js'
 
 function formatTermina(t) {
     const od = new Date(t.pocetakIzrade)
     const kraj = new Date(t.krajIzrade)
-    const sat = { hour: '2-digit', minute: '2-digit' }
+    const sat = {hour: '2-digit', minute: '2-digit'}
     return `${od.toLocaleDateString('sr-RS')} ${od.toLocaleTimeString('sr-RS', sat)}–${kraj.toLocaleTimeString('sr-RS', sat)}`
 }
 
-function IzborIspita({ vrednost, onPromena, saTerminom = true, saGrupom = false, opcionalno = false }) {
+function IzborIspita({vrednost, onPromena, saTerminom = true, saGrupom = false, opcionalno = false}) {
     const [predmeti, setPredmeti] = useState([])
     const [rokovi, setRokovi] = useState([])
     const [termini, setTermini] = useState([])
@@ -27,7 +27,9 @@ function IzborIspita({ vrednost, onPromena, saTerminom = true, saGrupom = false,
         sadrzaj(`/termini/ispit/${vrednost.ispitId}?size=1000`)
             .then((lista) => aktivan && setTermini(lista))
             .catch((e) => aktivan && setPoruka(e.message))
-        return () => { aktivan = false }
+        return () => {
+            aktivan = false
+        }
     }, [saTerminom, vrednost.ispitId])
 
     useEffect(() => {
@@ -36,18 +38,20 @@ function IzborIspita({ vrednost, onPromena, saTerminom = true, saGrupom = false,
         sadrzaj(`/grupe/termin/${vrednost.terminId}?size=1000`)
             .then((lista) => aktivan && setGrupe(lista))
             .catch((e) => aktivan && setPoruka(e.message))
-        return () => { aktivan = false }
+        return () => {
+            aktivan = false
+        }
     }, [saGrupom, vrednost.terminId])
 
     async function promeniPredmetIliRok(polje, izabrano) {
-        const novo = { ...vrednost, [polje]: izabrano, ispitId: null, terminId: '', grupaId: '' }
+        const novo = {...vrednost, [polje]: izabrano, ispitId: null, terminId: '', grupaId: ''}
         onPromena(novo)
         setPoruka('')
         if (!novo.predmetId || !novo.rokId) return
         try {
             const ispiti = await sadrzaj(`/ispiti/rok/${novo.rokId}?size=1000`)
             const ispit = ispiti.find((i) => String(i.predmetId) === String(novo.predmetId))
-            if (ispit) onPromena({ ...novo, ispitId: ispit.id })
+            if (ispit) onPromena({...novo, ispitId: ispit.id})
             else setPoruka('Za izabrani predmet i ispitni rok ne postoji ispit.')
         } catch (e) {
             setPoruka(e.message)
@@ -86,7 +90,7 @@ function IzborIspita({ vrednost, onPromena, saTerminom = true, saGrupom = false,
                     <select
                         value={vrednost.terminId}
                         disabled={!vrednost.ispitId}
-                        onChange={(e) => onPromena({ ...vrednost, terminId: e.target.value, grupaId: '' })}
+                        onChange={(e) => onPromena({...vrednost, terminId: e.target.value, grupaId: ''})}
                     >
                         <option value="">{prazno}</option>
                         {vidljiviTermini.map((t) => (
@@ -102,7 +106,7 @@ function IzborIspita({ vrednost, onPromena, saTerminom = true, saGrupom = false,
                     <select
                         value={vrednost.grupaId}
                         disabled={!vrednost.terminId}
-                        onChange={(e) => onPromena({ ...vrednost, grupaId: e.target.value })}
+                        onChange={(e) => onPromena({...vrednost, grupaId: e.target.value})}
                     >
                         <option value="">{prazno}</option>
                         {vidljiveGrupe.map((g) => (

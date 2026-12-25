@@ -10,4 +10,5 @@ public record PrijavaResponse(
         Integer brojIndeksa,
         Integer godinaUpisa,
         Long studijskiProgramId
-) {}
+) {
+}

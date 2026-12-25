@@ -47,7 +47,7 @@ public interface PredajaRepository extends JpaRepository<Predaja, Long> {
 
     Optional<Predaja> findFirstByRad_IdOrderByRedniBrojDesc(Long radId);
 
-    Optional<Predaja> findByRad_IdAndTipPredaje (Long radId, TipPredaje tipPredaje);
+    Optional<Predaja> findByRad_IdAndTipPredaje(Long radId, TipPredaje tipPredaje);
 
 
     @Query("select new org.example.razvojsoftvera.responses.ResenjeResponse(" +
@@ -63,4 +63,30 @@ public interface PredajaRepository extends JpaRepository<Predaja, Long> {
             "          and pr.ispit.id = :ispitId" +
             "          and (:grupaId is null or g.id = :grupaId) order by g.naziv, st.prezime, st.ime, pd.id")
     List<ResenjeResponse> konacnePredajeSve(@Param("ispitId") Long ispitId, @Param("grupaId") Long grupaId);
+
+    @Query("select new org.example.razvojsoftvera.responses.ResenjeResponse(" +
+            "            pd.id, r.id, sp.oznaka, si.broj, si.godinaUpisa, st.ime, st.prezime, g.naziv," +
+            "            pd.putanjaResenja, pd.vreme, r.poeni, r.vremeOcenjivanja) from Predaja pd" +
+            "        join pd.rad r" +
+            "        join r.prijava pr" +
+            "        join pr.studentIndeks si" +
+            "        join si.student st" +
+            "        join si.studijskiProgram sp" +
+            "        join r.grupa g" +
+            "        where pd.tipPredaje = org.example.razvojsoftvera.model.TipPredaje.KONACNA" +
+            "          and pr.ispit.id = :ispitId" +
+            "          and (:grupaId is null or g.id = :grupaId)" +
+            "          and (:terminId is null or g.termin.id = :terminId)" +
+            "          and (:ucionica is null or lower(r.ucionica) = lower(:ucionica))" +
+            "          and (:student is null" +
+            "               or lower(concat(st.ime, ' ', st.prezime)) like lower(concat('%', :student, '%'))" +
+            "               or lower(concat(st.prezime, ' ', st.ime)) like lower(concat('%', :student, '%'))" +
+            "               or lower(concat(sp.oznaka, ' ', cast(si.broj as String), '/', cast(si.godinaUpisa as String)))" +
+            "                  like lower(concat('%', :student, '%')))" +
+            "        order by g.naziv, st.prezime, st.ime, pd.id")
+    List<ResenjeResponse> konacnePredajeFiltrirano(@Param("ispitId") Long ispitId,
+                                                   @Param("grupaId") Long grupaId,
+                                                   @Param("terminId") Long terminId,
+                                                   @Param("ucionica") String ucionica,
+                                                   @Param("student") String student);
 }

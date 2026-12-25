@@ -49,7 +49,7 @@ public final class Converters {
         );
     }
 
-    public static PredmetResponse toPredmetResponse(Predmet predmet){
+    public static PredmetResponse toPredmetResponse(Predmet predmet) {
         return new PredmetResponse(
                 predmet.getId(),
                 predmet.getNaziv(),
@@ -57,7 +57,7 @@ public final class Converters {
         );
     }
 
-    public static IspitniRokResponse toIspitniRokResponse(IspitniRok ispitniRok){
+    public static IspitniRokResponse toIspitniRokResponse(IspitniRok ispitniRok) {
         return new IspitniRokResponse(
                 ispitniRok.getId(),
                 ispitniRok.getNaziv(),
@@ -67,7 +67,7 @@ public final class Converters {
         );
     }
 
-    public static TerminResponse toTerminResponse(Termin termin){
+    public static TerminResponse toTerminResponse(Termin termin) {
         return new TerminResponse(
                 termin.getId(),
                 termin.getPocetakIzrade(),
@@ -194,7 +194,7 @@ public final class Converters {
         );
     }
 
-    public static PolaganjeResponse toPolaganjeResponse(Rad rad){
+    public static PolaganjeResponse toPolaganjeResponse(Rad rad) {
         Grupa grupa = rad.getGrupa();
         Termin termin = grupa.getTermin();
 

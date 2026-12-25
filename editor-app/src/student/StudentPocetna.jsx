@@ -81,7 +81,7 @@ function StudentPocetna() {
         if (!folder || nesacuvano) return
         citajTodo(folder).then(setTodo).catch((err) => setGreska(err.message))
     }, [folder, nesacuvano])
-    
+
     async function skiniSaServera(cilj) {
         const zip = await api('/polaganje/' + polaganje.radId + '/projekat', { kaoBajtove: true })
         await window.sistem.raspakujZip(zip, cilj)
