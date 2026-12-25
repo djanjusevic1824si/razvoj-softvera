@@ -8,8 +8,7 @@ function dveCifre(broj) {
 function Tajmer({ terminId, onIstek }) {
     const [kraj, setKraj] = useState(null)
     const [preostalo, setPreostalo] = useState(null)
-
-    // 1) na svaki minut pitaj server koliko je ostalo
+    
     useEffect(() => {
         async function uskladiSaServerom() {
             try {
@@ -17,7 +16,6 @@ function Tajmer({ terminId, onIstek }) {
                 const doKraja = new Date(v.krajIzrade) - new Date(v.serverVreme)
                 setKraj(performance.now() + doKraja)
             } catch {
-                // server nije dostupan: nastavljamo po poslednjem poznatom vremenu
             }
         }
         uskladiSaServerom()
@@ -25,7 +23,6 @@ function Tajmer({ terminId, onIstek }) {
         return () => clearInterval(sat)
     }, [terminId])
 
-    // 2) svake sekunde izračunaj i prikaži preostalo vreme
     useEffect(() => {
         if (kraj === null) return
         function otkucaj() {

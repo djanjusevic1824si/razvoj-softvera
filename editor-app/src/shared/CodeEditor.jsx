@@ -1,4 +1,4 @@
-import { useEffect,  useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as monaco from 'monaco-editor'
 import Editor from "@monaco-editor/react";
 import './monacoPodesavanja.js'
@@ -17,7 +17,7 @@ function jezikZaFajl(ime) {
 }
 
 
-function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa }) {
+function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, skokNa, onIzmena, visina = 600 }) {
     const [stablo, setStablo] = useState([])
     const [izabran, setIzabran] = useState(null)
     const [sadrzaj, setSadrzaj] = useState('')
@@ -139,7 +139,8 @@ function CodeEditor({ folder, readOnly = false, oznake = [], onKlikNaLiniju, sko
                                 height="100%"
                                 theme="vs-dark"
                                 language={jezikZaFajl(izabran.ime)}
-                                value={sadrzaj}
+                                key={izabran.putanja}
+                                defaultValue={sadrzaj}
                                 onChange={promena}
                                 onMount={(ed) => setEditor(ed)}
                                 options={{ readOnly, glyphMargin: true }}

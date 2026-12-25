@@ -211,15 +211,17 @@ public class Seeder implements CommandLineRunner {
                             + predmet.getNaziv() + "."
             );
 
+            String nazivGrupe = i % 2 == 0 ? "B" : "A";
             zadatak.setPutanjaZadatka(
-                    "zadaci/projekat-" + i + ".zip"
+                    sacuvajZip("zadaci", "projekat-" + i + ".zip",
+                            aspProjekat(i % 3, "T1", nazivGrupe, -1))
             );
 
             zadatak.setNastavnik(nastavnik);
             zadatak = zadatakRepository.save(zadatak);
 
             Grupa grupa = new Grupa();
-            grupa.setNaziv(i % 2 == 0 ? "B" : "A");
+            grupa.setNaziv(nazivGrupe);
             grupa.setTermin(termin);
             grupa.setZadatak(zadatak);
             grupa = grupaRepository.save(grupa);
@@ -247,7 +249,8 @@ public class Seeder implements CommandLineRunner {
                         predat ? TipPredaje.KONACNA : TipPredaje.AUTOMATSKA
                 );
                 predaja.setPutanjaResenja(
-                        "resenja/student-" + i + "/predaja-1.zip"
+                        sacuvajZip("resenja/student-" + i, "predaja-1.zip",
+                                aspProjekat(i % 3, "T1", nazivGrupe, i))
                 );
                 predaja.setRad(rad);
                 predajaRepository.save(predaja);
@@ -268,7 +271,7 @@ public class Seeder implements CommandLineRunner {
                 for (int j = 1; j <= 2; j++) {
                     Komentar komentar = new Komentar();
                     komentar.setPutanjaFajla(
-                            "src/main/java/Main.java"
+                            "src/Main.java"
                     );
                     komentar.setLinijaOd(j == 1 ? 1 : 10);
                     komentar.setLinijaDo(j == 1 ? 5 : 15);

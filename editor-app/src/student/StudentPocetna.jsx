@@ -62,7 +62,6 @@ function StudentPocetna() {
         return () => clearInterval(sat)
     }, [folder, predaja])
 
-    // kad vreme istekne: sacekaj da se sacuva poslednje otkucano, pa predaj
     useEffect(() => {
         if (!isteklo || !folder || nesacuvano || predaja) return
 
@@ -76,7 +75,6 @@ function StudentPocetna() {
         predajNaKraju()
     }, [isteklo, folder, nesacuvano, predaja])
 
-    // posle svakog cuvanja ponovo nadji TODO oznake
     useEffect(() => {
         if (!folder || nesacuvano) return
         citajTodo(folder).then(setTodo).catch((err) => setGreska(err.message))
@@ -157,7 +155,6 @@ function StudentPocetna() {
 
     return (
         <div style={{ padding: '4px 16px', textAlign: 'left' }}>
-            {/* gornja traka: levo naslov i predaja, desno vreme */}
             <div style={{ display: 'flex', gap: 12, marginBottom: 8 }}>
                 <div style={{ flex: 1 }}>
                     <h2 style={{ margin: '0 0 4px' }}>
@@ -198,7 +195,6 @@ function StudentPocetna() {
 
             {greska && <p style={{ color: 'red' }}>{greska}</p>}
 
-            {/* donji red: levo editor, desno TODO */}
             {folder && (
                 <div inert={isteklo} style={{ display: 'flex', gap: 12 }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
