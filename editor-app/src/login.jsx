@@ -1,6 +1,6 @@
 import {useState} from "react";
-import { sacuvajToken, procitajKorisnika } from './shared/auth.js'
-import { api } from "./shared/api.js";
+import {procitajKorisnika, sacuvajToken} from './shared/auth.js'
+import {api} from "./shared/api.js";
 
 
 function Login({onUspeh}) {
@@ -19,7 +19,7 @@ function Login({onUspeh}) {
             })
             sacuvajToken(odgovor.accessToken)
             onUspeh(procitajKorisnika())
-        } catch (err){
+        } catch (err) {
             setGreska(err.message)
         }
     }

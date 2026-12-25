@@ -1,11 +1,17 @@
-import { useCallback, useMemo, useState } from 'react'
-import { api } from '../shared/api.js'
+import {useCallback, useMemo, useState} from 'react'
+import {api} from '../shared/api.js'
 import CodeEditor from '../shared/CodeEditor.jsx'
 import TodoPanel from '../shared/components/TodoPanel.jsx'
-import { findTodos } from '../shared/utils/todo.js'
+import {findTodos} from '../shared/utils/todo.js'
 import IzborIspita from './IzborIspita.jsx'
 import {
-    PRAZAN_IZBOR, formatVreme, preuzmiBajtove, punaPutanja, relativnaPutanja, sadrzaj, upitZaResenja,
+    formatVreme,
+    PRAZAN_IZBOR,
+    preuzmiBajtove,
+    punaPutanja,
+    relativnaPutanja,
+    sadrzaj,
+    upitZaResenja,
 } from './nastavnikApi.js'
 
 
@@ -25,15 +31,15 @@ function PregledResenja() {
     const [nacrt, setNacrt] = useState(null)
     const [poeni, setPoeni] = useState('')
     const [skokNa, setSkokNa] = useState(null)
-    const [poruka, setPoruka] = useState({ tip: '', tekst: '' })
+    const [poruka, setPoruka] = useState({tip: '', tekst: ''})
     const [radi, setRadi] = useState(false)
 
     async function ucitajListu() {
-        setPoruka({ tip: '', tekst: '' })
+        setPoruka({tip: '', tekst: ''})
         try {
             setResenja(await api(upitZaResenja(izbor)))
         } catch (e) {
-            setPoruka({ tip: 'greska', tekst: e.message })
+            setPoruka({tip: 'greska', tekst: e.message})
         }
     }
 
@@ -43,7 +49,7 @@ function PregledResenja() {
 
     async function otvori(r) {
         setRadi(true)
-        setPoruka({ tip: 'info', tekst: 'Preuzimam rešenje...' })
+        setPoruka({tip: 'info', tekst: 'Preuzimam rešenje...'})
         try {
             const bajtovi = await preuzmiBajtove(`/radovi/${r.radId}/preuzmi-resenje`)
             const cilj = await window.sistem.napraviRadniFolder(`pregled_rad_${r.radId}`)
@@ -53,7 +59,7 @@ function PregledResenja() {
             const fajlovi = await Promise.all(
                 sviFajlovi(stablo)
                     .filter((f) => TEKST.test(f.ime))
-                    .map(async (f) => ({ putanja: f.putanja, sadrzaj: await window.sistem.citajFajl(f.putanja) }))
+                    .map(async (f) => ({putanja: f.putanja, sadrzaj: await window.sistem.citajFajl(f.putanja)}))
             )
             setTodoOznake(findTodos(fajlovi))
             await ucitajKomentare(r.radId)
@@ -63,9 +69,9 @@ function PregledResenja() {
             setPoeni(r.poeni ?? '')
             setNacrt(null)
             setSkokNa(null)
-            setPoruka({ tip: '', tekst: '' })
+            setPoruka({tip: '', tekst: ''})
         } catch (e) {
-            setPoruka({ tip: 'greska', tekst: e.message })
+            setPoruka({tip: 'greska', tekst: e.message})
         } finally {
             setRadi(false)
         }
@@ -78,7 +84,7 @@ function PregledResenja() {
             const kraj = Math.min(k.linijaDo ?? k.linijaOd, k.linijaOd + 50)
             const linije = []
             for (let l = k.linijaOd; l <= kraj; l++) {
-                linije.push({ putanja, linija: l, tekst: k.tekst, vrsta: 'komentar', id: k.id })
+                linije.push({putanja, linija: l, tekst: k.tekst, vrsta: 'komentar', id: k.id})
             }
             return linije
         })
@@ -91,8 +97,14 @@ function PregledResenja() {
             punaPutanja(folder, k.putanjaFajla) === putanja && linija >= k.linijaOd && linija <= k.linijaDo
         )
         setNacrt(postojeci
-            ? { id: postojeci.id, putanja, linijaOd: postojeci.linijaOd, linijaDo: postojeci.linijaDo, tekst: postojeci.tekst }
-            : { id: null, putanja, linijaOd: linija, linijaDo: linija, tekst: '' })
+            ? {
+                id: postojeci.id,
+                putanja,
+                linijaOd: postojeci.linijaOd,
+                linijaDo: postojeci.linijaDo,
+                tekst: postojeci.tekst
+            }
+            : {id: null, putanja, linijaOd: linija, linijaDo: linija, tekst: ''})
     }, [komentari, folder])
 
     async function sacuvajKomentar(e) {
@@ -105,24 +117,24 @@ function PregledResenja() {
         }
         try {
             if (nacrt.id) {
-                await api(`/komentari/${nacrt.id}`, { method: 'PUT', body: JSON.stringify(telo) })
+                await api(`/komentari/${nacrt.id}`, {method: 'PUT', body: JSON.stringify(telo)})
             } else {
-                await api('/komentari/add', { method: 'POST', body: JSON.stringify({ ...telo, radId: aktivno.radId }) })
+                await api('/komentari/add', {method: 'POST', body: JSON.stringify({...telo, radId: aktivno.radId})})
             }
             setNacrt(null)
             await ucitajKomentare(aktivno.radId)
         } catch (err) {
-            setPoruka({ tip: 'greska', tekst: err.message })
+            setPoruka({tip: 'greska', tekst: err.message})
         }
     }
 
     async function obrisiKomentar(id) {
         try {
-            await api(`/komentari/${id}`, { method: 'DELETE' })
+            await api(`/komentari/${id}`, {method: 'DELETE'})
             setNacrt(null)
             await ucitajKomentare(aktivno.radId)
         } catch (err) {
-            setPoruka({ tip: 'greska', tekst: err.message })
+            setPoruka({tip: 'greska', tekst: err.message})
         }
     }
 
@@ -131,15 +143,15 @@ function PregledResenja() {
         try {
             const rad = await api(`/predaje/${aktivno.predajaId}/ocena`, {
                 method: 'PUT',
-                body: JSON.stringify({ poeni: Number(poeni) }),
+                body: JSON.stringify({poeni: Number(poeni)}),
             })
             setResenja((lista) => lista.map((r) =>
-                r.radId === rad.id ? { ...r, poeni: rad.poeni, vremeOcenjivanja: rad.vremeOcenjivanja } : r
+                r.radId === rad.id ? {...r, poeni: rad.poeni, vremeOcenjivanja: rad.vremeOcenjivanja} : r
             ))
-            setAktivno((a) => ({ ...a, poeni: rad.poeni }))
-            setPoruka({ tip: 'uspeh', tekst: 'Poeni su sačuvani.' })
+            setAktivno((a) => ({...a, poeni: rad.poeni}))
+            setPoruka({tip: 'uspeh', tekst: 'Poeni su sačuvani.'})
         } catch (err) {
-            setPoruka({ tip: 'greska', tekst: err.message })
+            setPoruka({tip: 'greska', tekst: err.message})
         }
     }
 
@@ -148,7 +160,7 @@ function PregledResenja() {
             <h2>Pregled i ocenjivanje</h2>
 
             <div className="forma-red">
-                <IzborIspita vrednost={izbor} onPromena={setIzbor} saGrupom opcionalno />
+                <IzborIspita vrednost={izbor} onPromena={setIzbor} saGrupom opcionalno/>
                 <button onClick={ucitajListu} disabled={!izbor.ispitId}>Prikaži rešenja</button>
             </div>
 
@@ -157,19 +169,28 @@ function PregledResenja() {
             {resenja.length > 0 && (
                 <table className="tabela">
                     <thead>
-                        <tr><th>Student</th><th>Indeks</th><th>Grupa</th><th>Predato</th><th>Poeni</th><th></th></tr>
+                    <tr>
+                        <th>Student</th>
+                        <th>Indeks</th>
+                        <th>Grupa</th>
+                        <th>Predato</th>
+                        <th>Poeni</th>
+                        <th></th>
+                    </tr>
                     </thead>
                     <tbody>
-                        {resenja.map((r) => (
-                            <tr key={r.predajaId} className={aktivno?.predajaId === r.predajaId ? 'aktivan' : ''}>
-                                <td>{r.ime} {r.prezime}</td>
-                                <td>{r.studijskiProgram} {r.broj}/{r.godinaUpisa}</td>
-                                <td>{r.grupa}</td>
-                                <td>{formatVreme(r.vremePredaje)}</td>
-                                <td>{r.poeni ?? '—'}</td>
-                                <td><button onClick={() => otvori(r)} disabled={radi}>Otvori</button></td>
-                            </tr>
-                        ))}
+                    {resenja.map((r) => (
+                        <tr key={r.predajaId} className={aktivno?.predajaId === r.predajaId ? 'aktivan' : ''}>
+                            <td>{r.ime} {r.prezime}</td>
+                            <td>{r.studijskiProgram} {r.broj}/{r.godinaUpisa}</td>
+                            <td>{r.grupa}</td>
+                            <td>{formatVreme(r.vremePredaje)}</td>
+                            <td>{r.poeni ?? '—'}</td>
+                            <td>
+                                <button onClick={() => otvori(r)} disabled={radi}>Otvori</button>
+                            </td>
+                        </tr>
+                    ))}
                     </tbody>
                 </table>
             )}
@@ -177,14 +198,15 @@ function PregledResenja() {
             {aktivno && folder && (
                 <section className="pregled">
                     <h3>
-                        {aktivno.ime} {aktivno.prezime} · {aktivno.studijskiProgram} {aktivno.broj}/{aktivno.godinaUpisa} · grupa {aktivno.grupa}
+                        {aktivno.ime} {aktivno.prezime} · {aktivno.studijskiProgram} {aktivno.broj}/{aktivno.godinaUpisa} ·
+                        grupa {aktivno.grupa}
                     </h3>
 
                     <form className="forma-red" onSubmit={sacuvajPoene}>
                         <label>
                             Poeni
                             <input type="number" min="0" max="130" step="0.1" value={poeni}
-                                   onChange={(e) => setPoeni(e.target.value)} />
+                                   onChange={(e) => setPoeni(e.target.value)}/>
                         </label>
                         <button type="submit" disabled={poeni === ''}>Sačuvaj poene</button>
                     </form>
@@ -212,20 +234,21 @@ function PregledResenja() {
                                         <label>
                                             od
                                             <input type="number" min="1" value={nacrt.linijaOd}
-                                                   onChange={(e) => setNacrt({ ...nacrt, linijaOd: e.target.value })} />
+                                                   onChange={(e) => setNacrt({...nacrt, linijaOd: e.target.value})}/>
                                         </label>
                                         <label>
                                             do
                                             <input type="number" min={nacrt.linijaOd} value={nacrt.linijaDo}
-                                                   onChange={(e) => setNacrt({ ...nacrt, linijaDo: e.target.value })} />
+                                                   onChange={(e) => setNacrt({...nacrt, linijaDo: e.target.value})}/>
                                         </label>
                                     </div>
                                     <textarea rows={4} autoFocus value={nacrt.tekst}
-                                              onChange={(e) => setNacrt({ ...nacrt, tekst: e.target.value })} />
+                                              onChange={(e) => setNacrt({...nacrt, tekst: e.target.value})}/>
                                     <div className="forma-red">
                                         <button type="submit" disabled={!nacrt.tekst.trim()}>Sačuvaj</button>
                                         {nacrt.id && (
-                                            <button type="button" onClick={() => obrisiKomentar(nacrt.id)}>Obriši</button>
+                                            <button type="button"
+                                                    onClick={() => obrisiKomentar(nacrt.id)}>Obriši</button>
                                         )}
                                         <button type="button" onClick={() => setNacrt(null)}>Otkaži</button>
                                     </div>
@@ -239,7 +262,10 @@ function PregledResenja() {
                                         <button
                                             type="button"
                                             className="link"
-                                            onClick={() => setSkokNa({ putanja: punaPutanja(folder, k.putanjaFajla), linija: k.linijaOd })}
+                                            onClick={() => setSkokNa({
+                                                putanja: punaPutanja(folder, k.putanjaFajla),
+                                                linija: k.linijaOd
+                                            })}
                                         >
                                             {k.putanjaFajla}:{k.linijaOd}{k.linijaDo !== k.linijaOd && `–${k.linijaDo}`}
                                         </button>
@@ -250,7 +276,7 @@ function PregledResenja() {
 
                             <TodoPanel
                                 oznake={todoOznake}
-                                onSkok={(o) => setSkokNa({ putanja: o.putanja, linija: o.linija })}
+                                onSkok={(o) => setSkokNa({putanja: o.putanja, linija: o.linija})}
                             />
                         </aside>
                     </div>

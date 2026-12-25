@@ -1,4 +1,3 @@
-
 const TODO = /\bTODO\b[\s:–-]*(.*)/
 
 
@@ -24,26 +23,43 @@ export function komentariULiniji(linija, uBloku = false) {
         }
 
         if (navodnik) {
-            if (c === '\\') { i += 2; continue }
+            if (c === '\\') {
+                i += 2;
+                continue
+            }
             if (c === navodnik) navodnik = null
             i++
             continue
         }
 
-        if (c === '"' || c === "'" || c === '`') { navodnik = c; i++; continue }
-        if (c === '/' && sledeci === '*') { pocetakBloka = i + 2; i += 2; continue }
-        if (c === '/' && sledeci === '/') { delovi.push(linija.slice(i + 2)); return { delovi, uBloku: false } }
-        if (c === '#') { delovi.push(linija.slice(i + 1)); return { delovi, uBloku: false } }
+        if (c === '"' || c === "'" || c === '`') {
+            navodnik = c;
+            i++;
+            continue
+        }
+        if (c === '/' && sledeci === '*') {
+            pocetakBloka = i + 2;
+            i += 2;
+            continue
+        }
+        if (c === '/' && sledeci === '/') {
+            delovi.push(linija.slice(i + 2));
+            return {delovi, uBloku: false}
+        }
+        if (c === '#') {
+            delovi.push(linija.slice(i + 1));
+            return {delovi, uBloku: false}
+        }
         i++
     }
 
     if (pocetakBloka >= 0) delovi.push(linija.slice(pocetakBloka))
-    return { delovi, uBloku: pocetakBloka >= 0 }
+    return {delovi, uBloku: pocetakBloka >= 0}
 }
 
 export function findTodos(fajlovi) {
     const rezultat = []
-    for (const { putanja, sadrzaj } of fajlovi) {
+    for (const {putanja, sadrzaj} of fajlovi) {
         let uBloku = false
         sadrzaj.split(/\r?\n/).forEach((linija, indeks) => {
             const komentar = komentariULiniji(linija, uBloku)
@@ -52,7 +68,7 @@ export function findTodos(fajlovi) {
                 const m = deo.match(TODO)
                 if (m) {
                     const opis = m[1].replace(/\*+\/?\s*$/, '').trim()
-                    rezultat.push({ putanja, linija: indeks + 1, tekst: opis ? 'TODO: ' + opis : 'TODO', vrsta: 'todo' })
+                    rezultat.push({putanja, linija: indeks + 1, tekst: opis ? 'TODO: ' + opis : 'TODO', vrsta: 'todo'})
                     break
                 }
             }

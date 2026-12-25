@@ -1,10 +1,10 @@
 import {useState} from 'react'
 
-function Cvor({ stavka, nivo, izabranaPutanja, onIzbor }) {
+function Cvor({stavka, nivo, izabranaPutanja, onIzbor}) {
     const [otvoren, setOtvoren] = useState(false)
-    const stil = { paddingLeft: nivo * 16, cursor: 'pointer', whiteSpace: 'nowrap'}
+    const stil = {paddingLeft: nivo * 16, cursor: 'pointer', whiteSpace: 'nowrap'}
 
-    if (stavka.tip === 'folder'){
+    if (stavka.tip === 'folder') {
         return (
             <div>
                 <div style={stil} onClick={() => setOtvoren(!otvoren)}>
@@ -34,7 +34,7 @@ function Cvor({ stavka, nivo, izabranaPutanja, onIzbor }) {
     )
 }
 
-function StabloFajlova({ stavke, izabranaPutanja, onIzbor }) {
+function StabloFajlova({stavke, izabranaPutanja, onIzbor}) {
     return (
         <div>
             {

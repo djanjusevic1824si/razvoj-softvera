@@ -1,9 +1,9 @@
-import { api } from '../shared/api.js'
-import { obrisiToken } from '../shared/auth.js'
+import {api} from '../shared/api.js'
+import {obrisiToken} from '../shared/auth.js'
 
 const BASE_URL = 'http://localhost:8080/api'
 
-export const PRAZAN_IZBOR = { predmetId: '', rokId: '', ispitId: null, terminId: '', grupaId: '' }
+export const PRAZAN_IZBOR = {predmetId: '', rokId: '', ispitId: null, terminId: '', grupaId: ''}
 
 async function zahtev(putanja, opcije = {}) {
     const token = localStorage.getItem('token')
@@ -12,7 +12,7 @@ async function zahtev(putanja, opcije = {}) {
 
     let odgovor
     try {
-        odgovor = await fetch(BASE_URL + putanja, { ...opcije, headers })
+        odgovor = await fetch(BASE_URL + putanja, {...opcije, headers})
     } catch {
         throw new Error('Server nije dostupan')
     }
@@ -33,8 +33,8 @@ export async function sadrzaj(putanja) {
     return Array.isArray(rez) ? rez : (rez?.content ?? [])
 }
 
-export async function posaljiFormu(putanja, forma) {
-    const odgovor = await zahtev(putanja, { method: 'POST', body: forma })
+export async function posaljiFormu(putanja, forma, method = 'POST') {
+    const odgovor = await zahtev(putanja, {method, body: forma})
     return odgovor.json()
 }
 
@@ -45,7 +45,7 @@ export async function preuzmiBajtove(putanja) {
 
 export function upitZaResenja(izbor, dodatno = {}) {
     const parametri = new URLSearchParams()
-    const sve = { terminId: izbor.terminId, grupaId: izbor.grupaId, ...dodatno }
+    const sve = {terminId: izbor.terminId, grupaId: izbor.grupaId, ...dodatno}
     for (const [kljuc, vrednost] of Object.entries(sve)) {
         if (vrednost !== '' && vrednost !== null && vrednost !== undefined) {
             parametri.set(kljuc, String(vrednost).trim())

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import {useState} from 'react'
 import CodeEditor from '../shared/CodeEditor.jsx'
 
 function StudentPocetna() {
@@ -10,6 +10,7 @@ function StudentPocetna() {
         const izabran = await window.sistem.izaberiFolder()
         if (izabran) setFolder(izabran)
     }
+
     async function probaZipa() {
         const bajtovi = await window.sistem.spakujZip(folder)
         const cilj = await window.sistem.napraviRadniFolder('proba')
@@ -24,7 +25,7 @@ function StudentPocetna() {
             if (postoji) {
                 return stare.filter((o) => !(o.putanja === putanja && o.linija === linija))
             }
-            return [...stare, { putanja, linija, tekst: 'Komentar na liniji ' + linija, vrsta: 'komentar' }]
+            return [...stare, {putanja, linija, tekst: 'Komentar na liniji ' + linija, vrsta: 'komentar'}]
         })
     }
 
