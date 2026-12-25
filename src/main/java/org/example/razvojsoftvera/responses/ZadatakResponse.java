@@ -10,5 +10,6 @@ public record ZadatakResponse(
         Long nastavnikId,
         String imeNastavnika,
         String prezimeNastavnika
-) {}
+) {
+}
 

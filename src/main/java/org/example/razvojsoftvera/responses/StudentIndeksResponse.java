@@ -7,4 +7,5 @@ public record StudentIndeksResponse(
         boolean aktivan,
         Long studentId,
         Long studijskiProgramId
-) {}
+) {
+}

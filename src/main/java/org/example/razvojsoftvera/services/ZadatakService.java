@@ -8,6 +8,7 @@ import org.example.razvojsoftvera.model.Zadatak;
 import org.example.razvojsoftvera.repositories.NastavnikRepository;
 import org.example.razvojsoftvera.repositories.ZadatakRepository;
 import org.example.razvojsoftvera.requests.ZadatakCreateRequest;
+import org.example.razvojsoftvera.requests.ZadatakIzmenaRequest;
 import org.example.razvojsoftvera.requests.ZadatakUpdateRequest;
 import org.springframework.core.io.Resource;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -81,6 +82,26 @@ public class ZadatakService {
         }
     }
 
+    @Transactional
+    public Zadatak izmeniSaProjektom(Long id, ZadatakIzmenaRequest request) {
+        Zadatak zadatak = getEntity(id);
+
+        zadatak.setNaziv(request.naziv().trim());
+        zadatak.setOpis(request.opis());
+
+        if (request.fajl() != null) {
+            zadatak.setPutanjaZadatka(skladisteFajlova.sacuvaj(request.fajl(), "zadaci"));
+        }
+
+        try {
+            return zadatakRepository.saveAndFlush(zadatak);
+        } catch (DataIntegrityViolationException ex) {
+            throw new ConflictException(
+                    "Zadatak nije moguce izmeniti zbog konflikta sa podacima u bazi"
+            );
+        }
+    }
+
     public List<Zadatak> findAll() {
         return zadatakRepository.findAll();
     }
@@ -137,7 +158,7 @@ public class ZadatakService {
                 ));
     }
 
-    public Resource preuzmiProjekat(Long id){
+    public Resource preuzmiProjekat(Long id) {
         Zadatak zadatak = getEntity(id);
         return skladisteFajlova.ucitaj(zadatak.getPutanjaZadatka());
     }

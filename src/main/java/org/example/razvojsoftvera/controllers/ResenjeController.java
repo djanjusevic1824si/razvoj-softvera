@@ -27,8 +27,11 @@ public class ResenjeController {
 
     @GetMapping("/api/ispiti/{ispitId}/resenja")
     public List<ResenjeResponse> lista(@PathVariable Long ispitId,
-                                       @RequestParam(required = false) Long grupaId) {
-        return service.sve(ispitId, grupaId);
+                                       @RequestParam(required = false) Long grupaId,
+                                       @RequestParam(required = false) Long terminId,
+                                       @RequestParam(required = false) String ucionica,
+                                       @RequestParam(required = false) String student) {
+        return service.filtrirano(ispitId, grupaId, terminId, ucionica, student);
     }
 
     @GetMapping("/api/ispiti/{ispitId}/resenja/preuzmi")

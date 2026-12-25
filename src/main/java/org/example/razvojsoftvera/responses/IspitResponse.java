@@ -4,4 +4,5 @@ public record IspitResponse(
         Long id,
         Long predmetId,
         Long ispitniRokId
-) {}
+) {
+}

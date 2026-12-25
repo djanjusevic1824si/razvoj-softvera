@@ -7,4 +7,5 @@ public record StudentIndeksCreateRequest(
         @NotNull Integer godinaUpisa,
         @NotNull Long studentId,
         @NotNull Long studijskiProgramId
-) {}
+) {
+}

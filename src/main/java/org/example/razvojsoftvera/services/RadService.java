@@ -146,11 +146,11 @@ public class RadService {
     }
 
     @PreAuthorize("hasRole('NASTAVNIK')")
-    public Resource preuzmiResenje(Long radId){
+    public Resource preuzmiResenje(Long radId) {
         Rad rad = radRepository.findById(radId)
                 .orElseThrow(() -> new ResourceNotFoundException("Rad sa id-jem: " + radId + " ne postoji"));
 
-        if (rad.getStatusRada() != StatusRada.PREDAT){
+        if (rad.getStatusRada() != StatusRada.PREDAT) {
             throw new ConflictException("Rad jos uvek nije predat");
         }
 

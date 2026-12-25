@@ -40,14 +40,14 @@ public class PolaganjeService {
 
 
     @Transactional
-    public Rad start(PolaganjeStartRequest request){
+    public Rad start(PolaganjeStartRequest request) {
         Termin termin = terminRepository.findSaPredmetomById(request.terminId())
                 .orElseThrow(() -> new ResourceNotFoundException("Ne postoji termin sa zadatim id-jem"));
 
         Grupa grupa = grupaRepository.findById(request.grupaId())
                 .orElseThrow(() -> new ResourceNotFoundException("Ne postoji grupa sa zadatim id-jem"));
 
-        if (!grupa.getTermin().getId().equals(termin.getId())){
+        if (!grupa.getTermin().getId().equals(termin.getId())) {
             throw new BadRequestException("Grupa ne pripada izabranom terminu");
         }
 
@@ -61,14 +61,14 @@ public class PolaganjeService {
 
         Optional<Rad> postojeci = radRepository.findByPrijava_Id(prijava.getId());
 
-        if (postojeci.isPresent()){
+        if (postojeci.isPresent()) {
             Rad rad = postojeci.get();
 
-            if (rad.getStatusRada().equals(StatusRada.PREDAT)){
+            if (rad.getStatusRada().equals(StatusRada.PREDAT)) {
                 throw new ConflictException("Rad je vec predat, ponovni pristup nije moguc");
             }
 
-            if (!rad.getGrupa().getId().equals(grupa.getId())){
+            if (!rad.getGrupa().getId().equals(grupa.getId())) {
                 throw new ConflictException("Polaganje ste vec zapoceli u drugoj grupi");
             }
             return rad;
@@ -80,24 +80,24 @@ public class PolaganjeService {
         rad.setUcionica(request.ucionica());
         rad.setStatusRada(StatusRada.PREUZET);
 
-        try{
+        try {
             return radRepository.saveAndFlush(rad);
-        }catch (DataIntegrityViolationException e){
+        } catch (DataIntegrityViolationException e) {
             throw new ConflictException("Polaganje je upravo zapoceto, pokusajte ponovo");
         }
     }
 
-    public Resource preuzmiProjekat(Long radId){
+    public Resource preuzmiProjekat(Long radId) {
         Rad rad = radRepository.findById(radId)
                 .orElseThrow(() -> new ResourceNotFoundException("Rad ne postoj"));
 
         StudentIndeks studentIndeks = aktivanIndeks();
 
-        if(!rad.getPrijava().getStudentIndeks().getId().equals(studentIndeks.getId())){
+        if (!rad.getPrijava().getStudentIndeks().getId().equals(studentIndeks.getId())) {
             throw new ForbiddenException("Ovo nije Vas projekat");
         }
 
-        if(rad.getStatusRada() == StatusRada.PREDAT){
+        if (rad.getStatusRada() == StatusRada.PREDAT) {
             throw new ConflictException("Rad je vec predat");
         }
 
@@ -105,24 +105,24 @@ public class PolaganjeService {
 
         Optional<Predaja> poslednja = predajaRepository.findFirstByRad_IdOrderByRedniBrojDesc(rad.getId());
 
-        if (poslednja.isPresent()){
+        if (poslednja.isPresent()) {
             return skladiste.ucitaj(poslednja.get().getPutanjaResenja());
         }
         return skladiste.ucitaj(rad.getGrupa().getZadatak().getPutanjaZadatka());
     }
 
     @Transactional
-    public Predaja predaja(Long radId, PredajaCreateRequest request){
+    public Predaja predaja(Long radId, PredajaCreateRequest request) {
         Rad rad = radRepository.findByIdForUpdate(radId)
                 .orElseThrow(() -> new ResourceNotFoundException("Ne postoji rad sa zadatim ID-jem"));
 
         StudentIndeks indeks = aktivanIndeks();
 
-        if (!rad.getPrijava().getStudentIndeks().getId().equals(indeks.getId())){
+        if (!rad.getPrijava().getStudentIndeks().getId().equals(indeks.getId())) {
             throw new ForbiddenException("Ovo nije Vas rad");
         }
 
-        if(rad.getStatusRada().equals(StatusRada.PREDAT)){
+        if (rad.getStatusRada().equals(StatusRada.PREDAT)) {
             throw new ConflictException("Rad je vec predat");
         }
 
@@ -137,38 +137,38 @@ public class PolaganjeService {
         predaja.setRedniBroj(redniBroj);
         predaja.setTipPredaje(request.tipPredaje());
 
-        if (request.tipPredaje().equals(TipPredaje.KONACNA)){
+        if (request.tipPredaje().equals(TipPredaje.KONACNA)) {
             rad.setStatusRada(StatusRada.PREDAT);
         }
 
         return predajaRepository.saveAndFlush(predaja);
     }
 
-    private void proveriDaTerminTraje(Termin termin){
+    private void proveriDaTerminTraje(Termin termin) {
         LocalDateTime sada = LocalDateTime.now();
 
-        if (sada.isBefore(termin.getPocetakIzrade())){
+        if (sada.isBefore(termin.getPocetakIzrade())) {
             throw new ConflictException("Termin jos nije poceo");
         }
-        if (!sada.isBefore(termin.getKrajIzrade())){
+        if (!sada.isBefore(termin.getKrajIzrade())) {
             throw new ConflictException("Termin je zavrsen");
         }
     }
 
-    private StudentIndeks aktivanIndeks(){
+    private StudentIndeks aktivanIndeks() {
         Long korisnikId = pristupService.ulogovaniStudentKorisnikId();
 
         return studentIndeksRepository.findByStudent_Korisnik_IdAndAktivanTrue(korisnikId)
                 .orElseThrow(() -> new ForbiddenException("Nemate aktivan indeks"));
     }
 
-    private void proveriDaJePredajaDozvoljena(Termin termin){
+    private void proveriDaJePredajaDozvoljena(Termin termin) {
         LocalDateTime sada = LocalDateTime.now();
 
-        if (sada.isBefore(termin.getPocetakIzrade())){
+        if (sada.isBefore(termin.getPocetakIzrade())) {
             throw new ConflictException("Termin jos nije poceo");
         }
-        if (!sada.isBefore(termin.getKrajIzrade().plus(tolerancija))){
+        if (!sada.isBefore(termin.getKrajIzrade().plus(tolerancija))) {
             throw new ConflictException("Vreme za predaju je isteklo");
         }
     }

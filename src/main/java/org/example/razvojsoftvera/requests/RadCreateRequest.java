@@ -6,4 +6,5 @@ public record RadCreateRequest(
         @NotNull Long prijavaId,
         @NotNull Long grupaId,
         String ucionica
-) {}
+) {
+}

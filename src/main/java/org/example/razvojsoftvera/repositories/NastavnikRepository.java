@@ -44,5 +44,5 @@ public interface NastavnikRepository extends JpaRepository<Nastavnik, Long> {
     );
 
     @Query("select n.id from Nastavnik n where n.korisnik.id = :korisnikId")
-    Optional<Long> findIdByKorisnikId(@Param("korisnikId")Long korisnikid);
+    Optional<Long> findIdByKorisnikId(@Param("korisnikId") Long korisnikid);
 }

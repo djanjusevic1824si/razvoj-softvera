@@ -28,7 +28,6 @@ export default function StudentiLista({ redovi, ukupno, sada, ucitava }) {
         </span>
       </div>
 
-      {/* Desktop: tabela */}
       <div className="table-wrap">
         <table>
           <thead>

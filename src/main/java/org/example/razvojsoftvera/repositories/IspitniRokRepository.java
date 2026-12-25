@@ -11,9 +11,13 @@ import java.util.List;
 public interface IspitniRokRepository extends JpaRepository<IspitniRok, Long> {
 
     boolean existsByNazivAndSkolskaGodina(String naziv, String skolskaGodina);
+
     boolean existsByNazivAndSkolskaGodinaAndIdNot(String naziv, String skolskaGodina, Long id);
+
     Page<IspitniRok> findAllBySkolskaGodina(String skolskaGodina, Pageable pageable);
+
     Page<IspitniRok> findAllByNazivContainingIgnoreCase(String naziv, Pageable pageable);
+
     List<IspitniRok> findAllByDatumOdLessThanEqualAndDatumDoGreaterThanEqualOrderByDatumOdAsc(LocalDate datum1, LocalDate datum2);
 
 }

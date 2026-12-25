@@ -5,4 +5,5 @@ public record DrziPredmetResponse(
         Long nastavnikId,
         Long predmetId,
         Long studijskiProgramId
-) {}
+) {
+}

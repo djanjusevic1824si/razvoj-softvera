@@ -18,7 +18,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.UUID;
 
 @Service
-public class LokalnoSkladiste implements SkladisteFajlova{
+public class LokalnoSkladiste implements SkladisteFajlova {
 
     private final Path root;
 
@@ -28,12 +28,12 @@ public class LokalnoSkladiste implements SkladisteFajlova{
 
     @Override
     public String sacuvaj(MultipartFile fajl, String folder) {
-        if (fajl == null || fajl.isEmpty()){
+        if (fajl == null || fajl.isEmpty()) {
             throw new BadRequestException("Fajl nije poslat ili je prazan");
         }
 
         String originalnoIme = fajl.getOriginalFilename();
-        if (originalnoIme == null || !originalnoIme.toLowerCase().endsWith(".zip")){
+        if (originalnoIme == null || !originalnoIme.toLowerCase().endsWith(".zip")) {
             throw new BadRequestException("Dozvoljen je samo .zip tip fajla");
         }
 
@@ -41,15 +41,14 @@ public class LokalnoSkladiste implements SkladisteFajlova{
                 .resolve(UUID.randomUUID() + ".zip")
                 .normalize();
 
-        if (!cilj.startsWith(root)){
+        if (!cilj.startsWith(root)) {
             throw new BadRequestException("Neispravna putanja fajla");
         }
 
-        try (InputStream ulaz = fajl.getInputStream()){
+        try (InputStream ulaz = fajl.getInputStream()) {
             Files.createDirectories(cilj.getParent());
             Files.copy(ulaz, cilj, StandardCopyOption.REPLACE_EXISTING);
-        }
-        catch (IOException e){
+        } catch (IOException e) {
             throw new UncheckedIOException("Fajl nije moguce sacuvati", e);
         }
 
@@ -60,7 +59,7 @@ public class LokalnoSkladiste implements SkladisteFajlova{
     public Resource ucitaj(String putanja) {
         Path fajl = root.resolve(putanja).normalize();
 
-        if (!fajl.startsWith(root) || !Files.isRegularFile(fajl)){
+        if (!fajl.startsWith(root) || !Files.isRegularFile(fajl)) {
             throw new ResourceNotFoundException("Fajl ne postoji");
         }
 

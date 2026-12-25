@@ -3,6 +3,7 @@ package org.example.razvojsoftvera.controllers;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.razvojsoftvera.requests.ZadatakCreateRequest;
+import org.example.razvojsoftvera.requests.ZadatakIzmenaRequest;
 import org.example.razvojsoftvera.requests.ZadatakUpdateRequest;
 import org.example.razvojsoftvera.responses.ZadatakResponse;
 import org.example.razvojsoftvera.services.ZadatakService;
@@ -49,6 +50,11 @@ public class ZadatakController {
         return Converters.toZadatakResponse(zadatakService.update(id, request));
     }
 
+    @PutMapping(value = "/{id}/projekat", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ZadatakResponse izmeniSaProjektom(@PathVariable Long id, @Valid @ModelAttribute ZadatakIzmenaRequest request) {
+        return Converters.toZadatakResponse(zadatakService.izmeniSaProjektom(id, request));
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
@@ -56,7 +62,7 @@ public class ZadatakController {
     }
 
     @GetMapping("/{id}/projekat")
-    public ResponseEntity<Resource> preuzmiProjekat(@PathVariable Long id){
+    public ResponseEntity<Resource> preuzmiProjekat(@PathVariable Long id) {
         Resource fajl = zadatakService.preuzmiProjekat(id);
 
         return ResponseEntity.ok()

@@ -148,7 +148,7 @@ public class PrijavaService {
 
     @Transactional
     @PreAuthorize("hasRole('NASTAVNIK')")
-    public SpisakPrijavaResponse unesiSpisak(Long ispitId, SpisakPrijavaRequest request){
+    public SpisakPrijavaResponse unesiSpisak(Long ispitId, SpisakPrijavaRequest request) {
         Ispit ispit = ispitRepository.findById(ispitId)
                 .orElseThrow(() -> new ResourceNotFoundException(
                         "Ispit sa ID-jem " + ispitId + " ne postoji"
@@ -157,36 +157,36 @@ public class PrijavaService {
         int dodato = 0;
         List<String> greske = new ArrayList<>();
 
-        for(StavkaSpiska s: request.spisakIndeksa()){
+        for (StavkaSpiska s : request.spisakIndeksa()) {
             String oznaka = s.program() + " " + s.broj() + "/" + s.godinaUpisa();
 
             Optional<StudentIndeks> pronadjen = studentIndeksRepository.nadjiPoOznaci(
-                            s.program(),
-                            s.broj(),
-                            s.godinaUpisa()
-                    );
-            if (pronadjen.isEmpty()){
+                    s.program(),
+                    s.broj(),
+                    s.godinaUpisa()
+            );
+            if (pronadjen.isEmpty()) {
                 greske.add(oznaka + ": indeks ne postoji");
                 continue;
             }
 
             StudentIndeks indeks = pronadjen.get();
 
-            if (!indeks.isAktivan()){
+            if (!indeks.isAktivan()) {
                 greske.add(oznaka + ": indeks nije aktivan");
                 continue;
             }
 
-            if(!drziPredmetRepository.existsByPredmet_IdAndStudijskiProgram_Id(
+            if (!drziPredmetRepository.existsByPredmet_IdAndStudijskiProgram_Id(
                     ispit.getPredmet().getId(), indeks.getStudijskiProgram().getId()
-            )){
+            )) {
                 greske.add(oznaka + ": predmet se ne drzi na programu ovog indeksa");
                 continue;
             }
 
             if (prijavaRepository.existsByStudentIndeks_IdAndIspit_Id(
                     indeks.getId(), ispit.getId()
-            )){
+            )) {
                 greske.add(oznaka + ": indeks je vec prijavljen na ispit");
                 continue;
             }
@@ -210,12 +210,12 @@ public class PrijavaService {
     }
 
     @PreAuthorize("""
-        hasRole('NASTAVNIK')
-        or (
-            hasRole('STUDENT')
-            and @pristupService.jeSvojaPrijava(#p0, authentication)
-        )
-        """)
+            hasRole('NASTAVNIK')
+            or (
+                hasRole('STUDENT')
+                and @pristupService.jeSvojaPrijava(#p0, authentication)
+            )
+            """)
     public Prijava findById(Long id) {
         return findByIdOrThrow(id);
     }
@@ -230,12 +230,12 @@ public class PrijavaService {
     }
 
     @PreAuthorize("""
-        hasRole('NASTAVNIK')
-        or (
-            hasRole('STUDENT')
-            and @pristupService.jeSvojIndeks(#p0, authentication)
-        )
-        """)
+            hasRole('NASTAVNIK')
+            or (
+                hasRole('STUDENT')
+                and @pristupService.jeSvojIndeks(#p0, authentication)
+            )
+            """)
     public Page<Prijava> findByStudentIndeks(
             Long studentIndeksId,
             Pageable pageable

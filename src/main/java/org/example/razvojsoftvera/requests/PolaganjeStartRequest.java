@@ -6,6 +6,6 @@ import jakarta.validation.constraints.Size;
 public record PolaganjeStartRequest(
         @NotNull Long terminId,
         @NotNull Long grupaId,
-        @Size(max = 50)String ucionica
+        @Size(max = 50) String ucionica
 ) {
 }

@@ -6,4 +6,5 @@ public record GrupaResponse(
         Long terminId,
         Long zadatakId,
         String nazivZadatka
-) {}
+) {
+}

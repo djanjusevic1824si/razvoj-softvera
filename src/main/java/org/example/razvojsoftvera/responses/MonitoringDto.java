@@ -18,4 +18,5 @@ public record MonitoringDto(
         LocalDateTime vremePreuzimanja,
         LocalDateTime vremeKonacnePredaje,
         Long brojPredaja
-) { }
+) {
+}
